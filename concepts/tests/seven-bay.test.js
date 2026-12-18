@@ -79,4 +79,8 @@ for (const [name, pace] of Object.entries(R.PACES)) {
   console.log(`  ${name.padEnd(9)} rescue ${e('rescue')} s, reload ${e('reload')} s, settled ${(line.end / 1000).toFixed(1)} s`);
   is(`${name} pace: same result`, [R.stateAt(line, Infinity).landed, R.stateAt(line, Infinity).won], [s17.landed, s17.won]);
 }
+for (const [name, pace] of Object.entries(R.PACES)) {
+  const line = R.buildTimeline(R.ROUNDS.recorded, pace), end = R.stateAt(line, Infinity);
+  is(`recorded at ${name} pace still ends during the reload`, [line.cut, end.reloaded, end.settlements, end.landed, end.open.filter(Boolean).length], [true, true, 0, ref.recording.frames[6].landed, 1]);
+}
 console.log(`${passed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);

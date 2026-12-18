@@ -102,8 +102,9 @@ function buildTimeline(round, pace) {
     if (reserve) { next = true; at(Math.max(e.t, lastLand + T.reloadAfterLand, lastImpact + T.reloadAfterImpact), reload); }
     else if (!travelling) { next = true; at(e.t + T.settleAfter, u => emit(u, 'settle', { freeSpins: freeSpins(qualified) })); }
   }
-  const cut = round.cutAt != null && !pace, list = cut ? events.filter(e => e.t <= round.cutAt) : events;
-  return { round, events: list, pauses, chicks, marks, coins, cut, end: cut ? round.cutAt : list[list.length - 1].t };
+  // the recording stops during the reload; at another pace it stops the same 200 ms into it
+  const cut = round.cutAt != null, cutAt = !cut ? 0 : pace && Object.keys(pace).length ? events.find(e => e.type === 'reload').t + 200 : round.cutAt, list = cut ? events.filter(e => e.t <= cutAt) : events;
+  return { round, events: list, pauses, chicks, marks, coins, cut, end: cut ? cutAt : list[list.length - 1].t };
 }
 const freeSpins = n => FREE_SPINS.reduce((sum, [from, spins]) => sum + (n >= from ? spins : 0), 0);
 

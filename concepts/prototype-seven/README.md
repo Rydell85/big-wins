@@ -59,4 +59,4 @@ Measured on the +17 test, from the tap:
 
 ## Frame rate
 
-Emulated Pixel 5 over a whole +17 round, installed Chrome: 75 frames per second with the processor slowed four times, 38 slowed six times. The page halves its drawing resolution by itself when it falls behind. It has not been run on a real phone, and its sound has not been heard.
+Emulated Pixel 5 over a whole +17 round, installed Chrome: about 70 frames per second with the processor slowed four times, 36 slowed six times. Readings swing by a third between runs. The page halves its drawing resolution by itself when it falls behind. It has not been run on a real phone, and its sound has not been heard.
