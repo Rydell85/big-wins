@@ -2,7 +2,7 @@
    It decides nothing: counts, awards and order all come from the list, so any moment can be shown again by seeking. */
 'use strict';
 const R = window.FlockRound, W = 360, H = 720, $ = id => document.getElementById(id), query = new URLSearchParams(location.search);
-const cv = $('c'), ctx = cv.getContext('2d'), FONT = '"Trebuchet MS",system-ui,sans-serif', INK = '#2a1608', CREAM = '#fff3d6', GOLD = '#ffc83a';
+const cv = $('c'), ctx = cv.getContext('2d'), FONT = '"Trebuchet MS",system-ui,sans-serif', INK = '#17182f', CREAM = '#f6f5ff', GOLD = '#ffd83d';
 const image = src => { const i = new Image(); i.src = src; return i; };
 const wings = image('spread.png'), barrel = image('barrel.png'), pipe = image('pipe.png'), machine = image('machine.jpg');
 const hens = image('../prototype/hens.png'), bears = image('bears.png');
@@ -136,7 +136,7 @@ function drawStrike(b, t) {
 function drawBay(b, t) {
   const { targets, bears: value, cages, stake } = tl.round, x = bayX(b), left = x - BAYW / 2, y = shelf[b], open = state.open[b], since = t - opens[b], hit = state.hit[b];
   if (!open) drawBear(b, t);
-  box(left + 3, FLOOR + 4, BAYW - 6, 24, 4, hit ? '#ffd65a' : 'rgba(255,243,214,.94)', 1.5); text(review ? money(value[b] * stake / 10) : value[b] / 10 + 'x', x, FLOOR + 16.5, 13, INK, 0);
+  box(left + 3, FLOOR + 4, BAYW - 6, 24, 4, hit ? '#ffd65a' : 'rgba(246,245,255,.94)', 1.5); text(review ? money(value[b] * stake / 10) : value[b] / 10 + 'x', x, FLOOR + 16.5, 13, INK, 0);
   if (cages.includes(b)) {
     const freed = tl.pauses.some(p => p.bay === b && wall >= p.from), cy = y + 22;
     const gone = tl.pauses.some(p => p.bay === b && wall >= p.from + p.dur);   // the empty cage makes room for the hit
@@ -146,14 +146,14 @@ function drawBay(b, t) {
   const f = clamp(state.landed[b] / targets[b]);
   if (open && since < BOW) {                                       // the whole flock lands its weight: the plank bows, then splits
     ctx.beginPath(); ctx.moveTo(left + 1, y); ctx.quadraticCurveTo(x, y + 12 * since / BOW, left + BAYW - 1, y); ctx.lineTo(left + BAYW - 1, y + 14); ctx.quadraticCurveTo(x, y + 14 + 12 * since / BOW, left + 1, y + 14); ctx.closePath();
-    ctx.fillStyle = '#e8742c'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke(); text(`${targets[b]}/${targets[b]}`, x, y + 8 + 6 * since / BOW, 12, CREAM, 3);
+    ctx.fillStyle = '#ff4f9a'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke(); text(`${targets[b]}/${targets[b]}`, x, y + 8 + 6 * since / BOW, 12, CREAM, 3);
   } else if (!open) {
     const near = targets[b] - state.landed[b] <= 3 && state.landed[b] > 0 ? Math.sin(t / 30) * 0.8 : 0;
-    box(left + 1, y + near, BAYW - 2, 15, 3, '#a8733f', 2); if (f > 0) box(left + 3, y + 2 + near, (BAYW - 6) * f, 11, 2, f > 0.7 ? '#e8742c' : '#d09a4e'); box(x - 18, y + 1.5 + near, 36, 12, 2, '#3a2413', 1); text(`${state.landed[b]}/${targets[b]}`, x, y + 8.2 + near, 11.5, CREAM, 0);
+    box(left + 1, y + near, BAYW - 2, 15, 3, '#26c6da', 2); if (f > 0) box(left + 3, y + 2 + near, (BAYW - 6) * f, 11, 2, f > 0.7 ? '#ff4f9a' : '#8c68ff'); box(x - 18, y + 1.5 + near, 36, 12, 2, '#20234d', 1); text(`${state.landed[b]}/${targets[b]}`, x, y + 8.2 + near, 11.5, CREAM, 0);
   } else {
     const fall = clamp((since - BOW) / (SPLIT - BOW));
-    for (const side of [-1, 1]) { ctx.save(); ctx.translate(x + side * (BAYW / 2 - 1), y + 2); ctx.rotate(side * -1.25 * fall); box(side < 0 ? 0 : -BAYW * 0.38, 0, BAYW * 0.38, 12, 2, '#a8733f', 2); ctx.restore(); }
-    for (let i = 0; i < 3 && since < 560; i++) { const v = (since - BOW) / 1000; ctx.save(); ctx.globalAlpha = 1 - since / 560; ctx.translate(x + [-1, 1, -0.6][i] * 90 * v, y - (30 + i * 25) * v + 420 * v * v); ctx.rotate(i + v * 12); box(-4, -1.5, 8, 3, 1, '#d09a4e'); ctx.restore(); }
+    for (const side of [-1, 1]) { ctx.save(); ctx.translate(x + side * (BAYW / 2 - 1), y + 2); ctx.rotate(side * -1.25 * fall); box(side < 0 ? 0 : -BAYW * 0.38, 0, BAYW * 0.38, 12, 2, '#26c6da', 2); ctx.restore(); }
+    for (let i = 0; i < 3 && since < 560; i++) { const v = (since - BOW) / 1000; ctx.save(); ctx.globalAlpha = 1 - since / 560; ctx.translate(x + [-1, 1, -0.6][i] * 90 * v, y - (30 + i * 25) * v + 420 * v * v); ctx.rotate(i + v * 12); box(-4, -1.5, 8, 3, 1, '#8c68ff'); ctx.restore(); }
   }
 }
 function pileTop(b) { const n = state.landed[b], rows = Math.floor(n / 7) * 2 + (n % 7 > 4 ? 2 : n % 7 ? 1 : 0); return (state.open[b] ? FLOOR : shelf[b]) - rows * ROW - 20; }
@@ -181,8 +181,8 @@ function drawCannon(t) {
   const last = tl.chicks.reduce((a, c) => c.from <= t && c.from > a ? c.from : a, -999), kick = clamp(1 - (t - last) / 90) * 4;
   if (ready(pipe)) for (let y = FLOOR + 32; y > MOUTH[1]; y -= 8) ctx.drawImage(pipe, 0, 0, pipe.naturalWidth, pipe.naturalHeight, -1, y - 8, 12, 8.5);   // feeds the barrel from the machine
   if (ready(barrel)) { const h = 58, w = h * barrel.naturalWidth / barrel.naturalHeight; ctx.drawImage(barrel, MOUTH[0] + 20 - w - kick, MOUTH[1] - h * 0.5, w, h); }
-  box(4, MOUTH[1] + 33, 48, 26, 8, 'rgba(42,22,8,.88)', 2); text(String(state.cannon), 28, MOUTH[1] + 47, 19, CREAM, 0);
-  if (state.reserve > 0) { hen(3, PERCH[0], PERCH[1], 34, Math.sin(wall / 180) * 0.08); box(PERCH[0] + 18, PERCH[1] - 13, 46, 26, 8, 'rgba(42,22,8,.88)', 2); text('+' + state.reserve, PERCH[0] + 41, PERCH[1] + 1, 17, GOLD, 0); }
+  box(4, MOUTH[1] + 33, 48, 26, 8, 'rgba(20,21,52,.94)', 2); text(String(state.cannon), 28, MOUTH[1] + 47, 19, CREAM, 0);
+  if (state.reserve > 0) { hen(3, PERCH[0], PERCH[1], 34, Math.sin(wall / 180) * 0.08); box(PERCH[0] + 18, PERCH[1] - 13, 46, 26, 8, 'rgba(20,21,52,.94)', 2); text('+' + state.reserve, PERCH[0] + 41, PERCH[1] + 1, 17, GOLD, 0); }
 }
 function drawTravel(t) {                                           // count markers go to the meter, coins to the round total
   if (review || tl.round.meterStart) for (const m of tl.marks) if (t >= m.from && t < m.to) { const v = ease((t - m.from) / (m.to - m.from)), x = mix(bayX(m.bay) - 21, METER[0] + 14, v) - Math.sin(v * Math.PI) * 26, y = mix(FLOOR - 70, METER[1] + 7, v); ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 7); ctx.fillStyle = '#8fe3ff'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke(); }
@@ -193,11 +193,11 @@ function drawTravel(t) {                                           // count mark
   }
 }
 function drawMeter() {
-  const [x, y, w, h] = METER, goal = 80; box(x, y, w, h, 7, 'rgba(42,22,8,.88)', 2); if (state.meter) box(x + 2, y + 2, Math.max(8, (w - 4) * clamp(state.meter / goal)), h - 4, 5, '#4fb9dc'); text(`${state.meter}/${goal}`, x + w / 2, y + h / 2 + 0.5, 11, CREAM, 3);
+  const [x, y, w, h] = METER, goal = 80; box(x, y, w, h, 7, 'rgba(20,21,52,.94)', 2); if (state.meter) box(x + 2, y + 2, Math.max(8, (w - 4) * clamp(state.meter / goal)), h - 4, 5, '#37dded'); text(`${state.meter}/${goal}`, x + w / 2, y + h / 2 + 0.5, 11, CREAM, 3);
 }
 function drawNeeds() {                                             // while the cannon reloads: what each unfinished pile still needs
   const reload = tl.events.find(e => e.type === 'reload'), from = reload.t - 700; if (wall < from) return;
-  for (let b = 0; b < R.BAYS; b++) if (!state.open[b]) { const need = tl.round.targets[b] - state.landed[b], y = pileTop(b) - 6; box(bayX(b) - 22, y - 9, 44, 18, 6, 'rgba(42,22,8,.88)', 0); text(`${need} more`, bayX(b), y + 0.5, 10.5, need <= 3 ? GOLD : CREAM, 0); }
+  for (let b = 0; b < R.BAYS; b++) if (!state.open[b]) { const need = tl.round.targets[b] - state.landed[b], y = pileTop(b) - 6; box(bayX(b) - 22, y - 9, 44, 18, 6, 'rgba(20,21,52,.94)', 0); text(`${need} more`, bayX(b), y + 0.5, 10.5, need <= 3 ? GOLD : CREAM, 0); }
 }
 function drawRescue() {
   const p = tl.pauses.find(q => wall >= q.from && wall < q.from + q.dur); if (!p) return;
@@ -212,7 +212,7 @@ function drawRescue() {
 function draw() {
   const t = R.boardTime(tl, wall), reload = tl.events.find(e => e.type === 'reload'), k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, W, H);
-  const g = ctx.createLinearGradient(0, FLOOR, 0, H); g.addColorStop(0, '#6b3d1c'); g.addColorStop(1, '#3a1e0c'); ctx.fillStyle = g; ctx.fillRect(0, FLOOR, W, H - FLOOR); if (ready(machine)) ctx.drawImage(machine, 0, FLOOR + 32, W, H - FLOOR - 32);
+  const g = ctx.createLinearGradient(0, FLOOR, 0, H); g.addColorStop(0, '#303578'); g.addColorStop(1, '#15162f'); ctx.fillStyle = g; ctx.fillRect(0, FLOOR, W, H - FLOOR); if (ready(machine)) ctx.drawImage(machine, 0, FLOOR + 32, W, H - FLOOR - 32);
   const shift = reload && wall >= reload.t && wall < reload.t + 260 ? Math.sin((wall - reload.t) / 260 * Math.PI) * 3 : 0;
   ctx.save(); ctx.translate(0, shift);
   shelf = tl.round.targets.map((_, b) => shelfAt(b, t));
@@ -221,7 +221,7 @@ function draw() {
   for (let b = 0; b < R.BAYS; b++) drawBay(b, t);
   if (running) for (const c of tl.chicks) if (t >= c.to) drawChick(c, t);
   for (let b = 0; b < R.BAYS; b++) if (state.open[b]) drawBear(b, t);
-  ctx.fillStyle = '#8a5a2c'; ctx.strokeStyle = INK; ctx.lineWidth = 1.2; for (let b = 0; b <= R.BAYS; b++) { ctx.beginPath(); ctx.roundRect(X0 + b * BAYW - 2, TOP, 4, FLOOR - TOP + 2, 2); ctx.fill(); ctx.stroke(); }
+  ctx.fillStyle = '#252761'; ctx.strokeStyle = INK; ctx.lineWidth = 1.2; for (let b = 0; b <= R.BAYS; b++) { ctx.beginPath(); ctx.roundRect(X0 + b * BAYW - 2, TOP, 4, FLOOR - TOP + 2, 2); ctx.fill(); ctx.stroke(); }
   if (running) { for (const c of tl.chicks) if (t < c.to) drawChick(c, t); for (let b = 0; b < R.BAYS; b++) if (striking(b, t) && inFront(b, t)) drawStrike(b, t); drawNeeds(); }
   ctx.restore();
   drawCannon(t);

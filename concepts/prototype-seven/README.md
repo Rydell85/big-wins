@@ -34,7 +34,7 @@ A shelf sinks as chicks land on it, stays still while the board is held, and bre
 
 ## The pictures
 
-The barrel, its feed pipe, the machine behind the buttons and the spread-wing chick were generated with Higgsfield from the prototype's own art (18 December 2026, 6 credits). About 80 KB together. The chick is one picture per colour; `spread()` in `view.js` bends the wings from the body, so there are no frames to flip through. The cannon still shoots from the side.
+The barrel, its feed pipe, the machine behind the buttons and the spread-wing chick were generated with Higgsfield from the prototype's own art (18 December 2026, 6 credits). About 80 KB together. The chick is one picture per colour; `spread()` in `view.js` bends the wings from the body, so there are no frames to flip through. The cannon still shoots from the side. The planks of the machine were recoloured from brown to purple in code, to match the palette.
 
 The square bear (the owner's request, 18 December 2026, 4 credits for two versions) has four poses in `bears.png`: grin, laugh, hit and dazed. All four stand on the same line with the head in the same place, so the bird and the cap meet the same spot. The five-crate prototype keeps its own bear.
 

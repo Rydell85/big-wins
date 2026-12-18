@@ -17,7 +17,7 @@ async function visibleCues() {
     return fillText.call(this, label, ...args);
   };
   ctx.ellipse = function (...args) {
-    if (this.fillStyle === '#ffc83a' && this.globalAlpha > 0) coins++;
+    if (this.fillStyle === '#ffd83d' && this.globalAlpha > 0) coins++;
     return ellipse.apply(this, args);
   };
   const frame = async ms => {

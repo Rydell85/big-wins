@@ -5,12 +5,12 @@
 <title>Flock Drop, seven-bay replay</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <style>
-  :root { --ink:#2a1608; --cream:#fff3d6; --gold:#ffc83a; --green:#2fae4e; --green-d:#1c7a34; --wood:#6b3d1c; }
+  :root { --ink:#13142e; --cream:#f6f5ff; --gold:#ffd83d; --green:#baff45; --green-d:#55d9e8; --wood:#5735a8; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { height:100%; margin:0; background:#1b0f07; overflow:hidden; font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; color:var(--cream); }
-  #stage { position:absolute; left:50%; top:50%; width:360px; height:720px; transform-origin:center center; overflow:hidden; background:#7a4a25 url(../prototype/bg.jpg) center top/cover; border-radius:6px; user-select:none; touch-action:manipulation; }
+  html,body { height:100%; margin:0; background:#101026; overflow:hidden; font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; color:var(--cream); }
+  #stage { position:absolute; left:50%; top:50%; width:360px; height:720px; transform-origin:center center; overflow:hidden; background:#202054 url(../prototype/bg.jpg) center top/cover; border-radius:6px; user-select:none; touch-action:manipulation; }
   canvas { position:absolute; inset:0; width:360px; height:720px; display:block; }
-  .pill { position:absolute; top:6px; height:28px; background:rgba(42,22,8,.86); border:2px solid var(--ink); border-radius:14px; padding:2px 10px; font-weight:700; font-size:13px; line-height:20px; font-variant-numeric:tabular-nums; }
+  .pill { position:absolute; top:6px; height:28px; background:rgba(20,21,52,.94); border:2px solid var(--ink); border-radius:14px; padding:2px 10px; font-weight:700; font-size:13px; line-height:20px; font-variant-numeric:tabular-nums; }
   .pill small { opacity:.75; margin-right:4px; }
   #balance { left:8px; } #total { right:44px; color:var(--gold); }
   button, select { font-family:inherit; color:var(--cream); cursor:pointer; background:var(--wood); border:2px solid var(--ink); border-radius:10px; font-weight:800; font-size:12px; height:32px; padding:0 8px; }
@@ -21,7 +21,7 @@
   #left, #right { position:absolute; top:616px; width:124px; display:flex; flex-direction:column; gap:4px; }
   #left { left:8px; } #right { right:8px; }
   #right div { display:flex; gap:4px; } #right div button { flex:1; } #right select { width:100%; }
-  #bet { position:absolute; left:50%; top:614px; margin-left:-36px; width:72px; height:72px; border-radius:50%; border:4px solid var(--ink); background:radial-gradient(circle at 35% 30%,#6fe08a,var(--green) 55%,var(--green-d)); font-size:18px; font-weight:900; padding:0; line-height:18px; }
+  #bet { position:absolute; left:50%; top:614px; margin-left:-36px; width:72px; height:72px; border-radius:50%; border:4px solid var(--ink); background:radial-gradient(circle at 35% 30%,#f7ff94,var(--green) 55%,#64e7fa); font-size:18px; font-weight:900; padding:0; line-height:18px; }
   #bet small { display:block; font-size:11px; }
   #steps { position:absolute; left:8px; right:8px; top:689px; display:flex; gap:4px; align-items:center; }
   #steps button { width:40px; height:26px; } #point { flex:1; text-align:center; font-size:12px; font-weight:700; }
@@ -35,16 +35,16 @@
   #row { position:absolute; left:8px; right:8px; top:624px; height:66px; display:flex; gap:10px; }
   #row button { height:66px; font-size:13px; line-height:17px; padding:0 4px; }
   #row small { display:block; font-size:15px; font-weight:900; font-variant-numeric:tabular-nums; }
-  #p-stake, #p-auto { width:100px; background:#4a3020; }
-  #row button:disabled { opacity:1; } #p-stake:disabled, #p-auto:disabled { background:#35231a; color:#b9a58c; }
+  #p-stake, #p-auto { width:100px; background:#3d3471; }
+  #row button:disabled { opacity:1; } #p-stake:disabled, #p-auto:disabled { background:#302951; color:#c8c4eb; }
   .review #msg { text-shadow:0 0 3px var(--ink), 0 0 3px var(--ink), 0 1px 0 var(--ink); }
   #p-auto.stop { background:#b5321c; }
   #p-bet { flex:1; border:5px solid #9da1a9; border-radius:16px; background:var(--green); color:#06210e; box-shadow:0 0 0 2px var(--ink); }
   #row #p-bet { font-size:15px; } #row #p-bet small { font-size:19px; line-height:21px; }
-  #p-bet:disabled { background:#4a3020; color:var(--cream); opacity:1; }
-  #sheet { position:absolute; inset:0; display:none; background:rgba(20,9,2,.6); }
+  #p-bet:disabled { background:#3d3471; color:var(--cream); opacity:1; }
+  #sheet { position:absolute; inset:0; display:none; background:rgba(13,12,39,.76); }
   #sheet.open { display:block; }
-  #card { position:absolute; left:0; right:0; bottom:0; background:#3a1e0c; border-top:3px solid #9da1a9; border-radius:16px 16px 0 0; padding:14px 12px 16px; }
+  #card { position:absolute; left:0; right:0; bottom:0; background:#242047; border-top:3px solid #9da1a9; border-radius:16px 16px 0 0; padding:14px 12px 16px; }
   #card h2 { margin:0 0 10px; font-size:17px; } #card p { margin:0 0 10px; font-size:14px; line-height:20px; }
   #card .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; } #card .grid.four { grid-template-columns:repeat(4,1fr); }
   #card button { height:54px; font-size:16px; width:100%; } #card button.go { background:var(--green); color:#06210e; margin-bottom:10px; }
