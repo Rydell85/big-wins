@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flock Drop prototype</title>
+<meta name="claude:search" content="Flock Drop is a playable prototype of a betting mini-game with play money. One tap fires 150 square hens from a bent pipe at the top right; they bounce off hanging pots and land on five crates in the ground. Enough hits crack a crate's lid and more hits knock out the villain bear hiding inside, each paying the amount printed on the crate. A portrait side-view screen with a Bet button, stake buttons, autoplay and sound; pachinko-style odds in a slingshot-game layout.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+  :root { --ink:#2a1608; --cream:#fff3d6; --gold:#ffc83a; --green:#2fae4e; --green-d:#1c7a34; --red:#d8452b; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; margin:0; background:#1b0f07; overflow:hidden; font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; color:var(--cream); }
+  #stage { position:absolute; left:50%; top:50%; width:360px; height:640px; transform-origin:center center; overflow:hidden; background:#7a4a25 url(bg.jpg) center/cover; border-radius:6px; user-select:none; touch-action:manipulation; }
+  canvas { position:absolute; inset:0; width:360px; height:640px; display:block; }
+  #hud { position:absolute; left:0; right:0; top:0; height:36px; display:flex; align-items:center; gap:6px; padding:0 8px; pointer-events:none; }
+  .pill { background:rgba(42,22,8,.82); border:2px solid var(--ink); border-radius:14px; padding:3px 10px; font-weight:700; font-size:13px; pointer-events:auto; color:var(--cream); }
+  .pill small { opacity:.7; font-weight:600; margin-right:4px; }
+  .round { width:30px; height:28px; padding:0; text-align:center; line-height:22px; cursor:pointer; font-size:14px; }
+  #sound { margin-left:auto; }
+  #sound.off { opacity:.45; text-decoration:line-through; }
+  #ribbon { position:absolute; left:50%; top:40px; transform:translateX(-50%); background:linear-gradient(#ffe07a,#f3a712); color:var(--ink); font-weight:800; font-size:12px; padding:3px 12px; border-radius:10px; border:2px solid var(--ink); white-space:nowrap; display:none; }
+  #msg { position:absolute; left:0; right:0; top:506px; height:26px; text-align:center; font-weight:800; font-size:18px; text-shadow:0 2px 0 var(--ink),0 0 6px rgba(0,0,0,.6); pointer-events:none; }
+  #msg.quiet { font-size:13px; font-weight:700; opacity:.85; padding-top:3px; }
+  #msg.win { color:var(--gold); }
+  #stakebox { position:absolute; left:10px; bottom:26px; width:112px; display:flex; flex-direction:column; align-items:center; gap:5px; }
+  #autobox { position:absolute; right:10px; bottom:26px; width:112px; display:flex; flex-direction:column; align-items:center; gap:5px; }
+  .lbl { font-size:10px; letter-spacing:.08em; text-transform:uppercase; opacity:.8; font-weight:700; }
+  .stake { display:flex; align-items:center; gap:4px; }
+  .stake b { min-width:46px; text-align:center; font-size:16px; }
+  button { font-family:inherit; color:var(--cream); cursor:pointer; }
+  .sq { width:28px; height:28px; border-radius:8px; border:2px solid var(--ink); background:#6b3d1c; font-weight:800; font-size:16px; line-height:18px; padding:0; }
+  .sq:disabled { opacity:.4; }
+  #bet { position:absolute; left:50%; margin-left:-44px; bottom:14px; width:88px; height:88px; border-radius:50%; border:4px solid var(--ink); background:radial-gradient(circle at 35% 30%,#6fe08a,var(--green) 55%,var(--green-d)); font-size:21px; font-weight:900; letter-spacing:.04em; text-shadow:0 2px 0 var(--green-d); box-shadow:0 5px 0 var(--ink); }
+  #bet.pulse { animation:pulse 1.1s ease-in-out infinite; }
+  #bet:disabled { filter:grayscale(.7) brightness(.75); animation:none; }
+  #bet:active:not(:disabled) { transform:translateY(3px); box-shadow:0 2px 0 var(--ink); }
+  @keyframes pulse { 50% { transform:scale(1.07); } }
+  #auto { width:76px; height:30px; border-radius:15px; border:2px solid var(--ink); background:#6b3d1c; font-weight:800; font-size:12px; }
+  #auto.on { background:var(--red); }
+  #broke { position:absolute; left:50%; top:250px; transform:translateX(-50%); display:none; white-space:nowrap; background:var(--red); border:3px solid var(--ink); border-radius:12px; padding:10px 16px; font-weight:800; font-size:15px; }
+  #big { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; background:rgba(20,9,2,.72); text-align:center; padding-bottom:120px; }
+  #big .t { font-size:32px; font-weight:900; color:var(--gold); text-shadow:0 3px 0 var(--ink); letter-spacing:.04em; }
+  #big .a { font-size:62px; font-weight:900; line-height:1.05; text-shadow:0 4px 0 var(--ink); margin-top:6px; }
+  #big .x { font-size:15px; font-weight:700; opacity:.85; margin-top:6px; }
+  #panel { position:absolute; inset:0; display:none; background:rgba(20,9,2,.95); padding:18px 18px; overflow:auto; font-size:13px; line-height:1.45; }
+  #panel h2 { margin:0 0 8px; font-size:19px; color:var(--gold); }
+  #panel h3 { margin:14px 0 4px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; opacity:.8; }
+  #panel p { margin:0 0 8px; }
+  #panel .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  #panel button, #panel select { background:#6b3d1c; color:var(--cream); border:2px solid #000; border-radius:8px; padding:6px 10px; font-weight:700; font-size:13px; font-family:inherit; }
+  #panel table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  #panel td, #panel th { padding:2px 3px; text-align:right; border-bottom:1px solid rgba(255,243,214,.15); font-size:11.5px; }
+  #panel td:first-child, #panel th:first-child { text-align:left; }
+  #simout { white-space:pre-wrap; font-variant-numeric:tabular-nums; opacity:.9; }
+  #close { position:absolute; right:12px; top:10px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="720" height="1280"></canvas>
+  <div id="hud">
+    <div class="pill"><small>BALANCE</small><span id="bal">20.00</span></div>
+    <button class="pill round" id="sound" aria-label="Sound on or off">&#9835;</button>
+    <button class="pill round" id="info" aria-label="How to play and tester tools">?</button>
+  </div>
+  <div id="ribbon"></div>
+  <div id="msg"></div>
+  <div id="stakebox"><span class="lbl">Bet</span>
+    <div class="stake"><button class="sq" id="minus" aria-label="Lower bet">&minus;</button><b id="stake">0.10</b><button class="sq" id="plus" aria-label="Raise bet">+</button></div></div>
+  <button id="bet" class="pulse">BET</button>
+  <div id="autobox"><span class="lbl">Autoplay</span><button id="auto">OFF</button></div>
+  <button id="broke">Out of play money. Tap to refill.</button>
+  <div id="big"><div class="t" id="bigt">BIG WIN</div><div class="a" id="biga">0.00</div><div class="x" id="bigx"></div></div>
+  <div id="panel">
+    <button id="close">Close</button>
+    <h2>Flock Drop</h2>
+    <p>Tap <b>BET</b> to fire 150 hens from the pipe. Every hen that lands on a crate fills the bar on its lid. When the bar is full the lid cracks, you win the LID amount if the crate has one, and the bear inside stands up. The centre lid always cracks, so that bear always comes out.</p>
+    <p>Hens that land on that crate now hit the bear. Empty its green bar to knock it out and win the BEAR amount too. The two end crates are hit least often and pay most.</p>
+    <h3>Prototype</h3>
+    <p>Play money only. Results are drawn in this browser; in the real game the server draws them.</p>
+    <div class="row"><button id="refill">Reset balance to 20.00</button></div>
+    <h3>Tester tools</h3>
+    <div class="row"><label for="rtp">RTP option</label>
+      <select id="rtp"><option>98</option><option selected>97</option><option>96</option><option>94</option><option>92</option></select>
+      <button id="sim">Simulate 500,000 rounds</button></div>
+    <div id="simout"></div>
+    <h3>Crates at this RTP option</h3>
+    <table id="tbl"></table>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+BOX TABLE
+ centre lid: at 33 hits, each 84.9322%, any 1 in 1.2
+ centre bear: at 40 hits, each 33.7246%, any 1 in 3.0
+ middle lid: at 26 hits, each 44.6529%, any 1 in 1.4
+ middle bear: at 35 hits, each 1.6427%, any 1 in 30.7
+ edge lid: at 14 hits, each 0.3768%, any 1 in 132.9
+ edge bear: at 19 hits, each 0.0013%, any 1 in 39,123.9
+ mean hits: centre 37.5, middle 25, edge 6.25
+98% midbear+3.0 edgelid 22 edgebear+1170: RTP 97.999% SD 6.34 | nothing 0.20% under 62.2% equal 0.0% over 37.6% | >=2x 1 in 25 >=5x 1 in 133 >=10x 1 in 133 >=20x 1 in 133 >=100x 1 in 39,124 max 2387.4
+97% midbear+3.0 edgelid 20 edgebear+1370: RTP 97.003% SD 7.25 | nothing 0.20% under 62.2% equal 0.0% over 37.6% | >=2x 1 in 25 >=5x 1 in 133 >=10x 1 in 133 >=20x 1 in 133 >=100x 1 in 39,124 max 2783.4
+96% midbear+3.0 edgelid 19 edgebear+1270: RTP 95.994% SD 6.74 | nothing 0.20% under 62.2% equal 0.0% over 37.6% | >=2x 1 in 25 >=5x 1 in 133 >=10x 1 in 133 >=20x 1 in 1,013 >=100x 1 in 39,124 max 2581.4
+94% midbear+3.0 edgelid 17 edgebear+1080: RTP 94.001% SD 5.76 | nothing 0.20% under 62.2% equal 0.0% over 37.6% | >=2x 1 in 25 >=5x 1 in 133 >=10x 1 in 133 >=20x 1 in 13,257 >=100x 1 in 39,124 max 2197.4
+92% midbear+3.0 edgelid 14 edgebear+1180: RTP 91.996% SD 6.18 | nothing 0.20% under 62.2% equal 0.0% over 37.6% | >=2x 1 in 25 >=5x 1 in 133 >=10x 1 in 133 >=20x 1 in 31,964 >=100x 1 in 39,124 max 2391.4
+
+DETAIL 97% (3.0, 20, 1370)
+  payout 0..0.05: 0.198%  1 in 504.5
+  payout 0.2..0.45: 54.933%  1 in 1.8
+  payout 0.6..0.95: 7.302%  1 in 13.7
+  payout 1.0..1.05: 0.000%  1 in inf
+  payout 1.2..1.25: 17.269%  1 in 5.8
+  payout 1.4..2.95: 16.265%  1 in 6.1
+  payout 3..9.9: 3.280%  1 in 30.5
+  payout 10..99: 0.751%  1 in 133.2
+  payout 100..1000000000.0: 0.003%  1 in 39,123.7
+  median 0.4
+  RTP points: edge bear 3.50, edge lid 15.07, mid bear 9.86
+  SD without >=100x 1.8126080725044056
+  100 bets at 0.10: end pct 5/25/50/75/95 [ 7.08  7.9   9.1  10.34 12.74] ahead 31.3%
+  sessions with a mid-bear win(>=3x) 98.4%, >=16x 53.0%, >=1000x 0.25%
+  below-bet share 0.624, longest run in 1000: median 13, 95% 18
+
+SIM 1,000,000 rounds: RTP 97.35%, lids cracked per round 1.75, bears knocked out per round 0.37
+ first lid cracks in volley 1..10 (%): [ 0.   0.   0.   0.   0.   0.7  8.8 33.7 44.6 11.9]  none: 0.2
