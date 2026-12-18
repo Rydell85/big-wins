@@ -32,7 +32,9 @@ A shelf sinks as chicks land on it, stays still while the board is held, and bre
 
 ![Before and after at 1.30, 1.85 and 6.25 s, on both phone sizes.](../art/seven-bay-shelf-before-after.jpg)
 
-Not built from the visual direction, because they need new pictures: the painted cannon below the stall, and a drawn spread-wing pose.
+## The pictures
+
+The barrel, its feed pipe, the machine behind the buttons and the spread-wing chick were generated with Higgsfield from the prototype's own art (18 December 2026, 6 credits). About 80 KB together. The chick is one picture per colour; `spread()` in `view.js` bends the wings from the body, so there are no frames to flip through. The cannon still shoots from the side.
 
 ## The hit
 

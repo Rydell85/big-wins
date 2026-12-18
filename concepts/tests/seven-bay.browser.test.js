@@ -74,6 +74,18 @@ const expectedCues = { rescueShown: true, amountShown: true, coinsShown: true };
       is(`${round}: rescue, award and coins drawn`, await p.evaluate(visibleCues), expectedCues);
       is(`${round}: no page errors`, errors, []); await p.close(); return played;
     };
+    // the pictures: all loaded, and the same spread-wing chick used for the rescue and the bounce, one at a time
+    const art = async url => {
+      const p = await b.newPage({ viewport: { width: 368, height: 656 } }), missing = []; p.on('requestfailed', r => missing.push(r.url())); await p.goto(PAGE + url, { waitUntil: 'load' });
+      const got = await p.evaluate(async () => {
+        const C = CanvasRenderingContext2D.prototype, drawImage = C.drawImage; let used = []; C.drawImage = function (i, ...a) { used.push([i.src.split('/').pop(), a[0]]); return drawImage.call(this, i, ...a); };
+        const at = async t => { sevenBay.seek(t); await new Promise(r => requestAnimationFrame(() => { used = []; requestAnimationFrame(() => setTimeout(r)); })); return used; };
+        const tl = sevenBay.timeline(), rescue = tl.pauses[0], birds = u => u.filter(d => d[0] === 'spread.png').length / 3, names = u => ['barrel.png', 'pipe.png', 'machine.jpg'].filter(n => u.some(d => d[0] === n)).length;
+        const before = await at(rescue.from - 50), n = names(before), idle = birds(before), shown = birds(await at(rescue.from + rescue.dur / 2)), bounce = birds(await at(tl.events.find(e => e.type === 'award').t + 230));
+        C.drawImage = drawImage; return { loaded: [wings, barrel, pipe, machine].every(ready), n, idle, shown, bounce };
+      });
+      is(`pictures ${url || 'player'}: loaded, cannon and machine drawn, one spread-wing chick in the rescue and in the bounce`, [got, missing], [{ loaded: true, n: 3, idle: 0, shown: 1, bounce: 1 }, []]); await p.close();
+    };
     const paces = async () => {
       for (const round of ['recorded', 'test17']) for (const pace of ['recorded', 'reveal', 'travel']) {
         const p = await b.newPage(), errors = []; p.on('pageerror', e => errors.push(e.message)); await p.goto(`${PAGE}?round=${round}`, { waitUntil: 'load' });
@@ -86,7 +98,7 @@ const expectedCues = { rescueShown: true, amountShown: true, coinsShown: true };
     await player.click('#p-bet');
     is('player: rescue, award and coins drawn', await player.evaluate(visibleCues), expectedCues);
     await player.close();
-    const [rec, test] = await Promise.all([run('recorded'), run('test17'), paces()]), syn = ref.syntheticTest;
+    const [rec, test] = await Promise.all([run('recorded'), run('test17'), paces(), art(''), art('?round=recorded')]), syn = ref.syntheticTest;
     is('recorded: ends during the reload, not settled', rec, { landed: syn.initialLanded, meter: 23, won: 20, debits: 1, settlements: 0, balance: '19.00', shown: '0.20' });
     is('+17: final board and money', test, { landed: syn.expectedLanded, meter: 49, won: 320, debits: 1, settlements: 1, balance: '22.20', shown: '3.20' });
   } finally { await b.close(); }

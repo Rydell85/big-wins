@@ -4,6 +4,7 @@
 const R = window.FlockRound, W = 360, H = 720, $ = id => document.getElementById(id), query = new URLSearchParams(location.search);
 const cv = $('c'), ctx = cv.getContext('2d'), FONT = '"Trebuchet MS",system-ui,sans-serif', INK = '#2a1608', CREAM = '#fff3d6', GOLD = '#ffc83a';
 const image = src => { const i = new Image(); i.src = src; return i; };
+const wings = image('spread.png'), barrel = image('barrel.png'), pipe = image('pipe.png'), machine = image('machine.jpg');
 const hens = image('../prototype/hens.png'), bears = image('../prototype/bears.png');
 const money = c => (c / 100).toFixed(2), clamp = v => Math.max(0, Math.min(1, v)), ease = v => v * v * (3 - 2 * v), mix = (a, b, v) => a + (b - a) * v;
 
@@ -104,6 +105,14 @@ function hen(kind, x, y, size, angle = 0) {                        // kind 3, th
   if (!hens.complete || !hens.naturalWidth) return;
   ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.drawImage(hens, kind * 96, 0, 96, 96, -size / 2, -size / 2, size, size); ctx.restore();
 }
+const ready = i => i.complete && i.naturalWidth > 0;
+function spread(kind, x, y, size, open, flap) {                    // wings out: one picture, the wings hinge at the body. open 0-1 unfolds them, flap tilts them (up is minus)
+  if (!ready(wings)) return hen(kind, x, y, size / 1.2, UPRIGHT[kind]);
+  const C = 288, L = 80, Q = 226, k = size / C, reach = mix(0.35, 1, open);
+  ctx.save(); ctx.translate(x - size / 2, y - size / 2); ctx.scale(k, k);
+  for (const [from, to, hinge, side] of [[0, L + 2, L, -1], [Q - 2, C, Q, 1]]) { ctx.save(); ctx.translate(hinge, 0); ctx.transform(reach, side * flap * reach, 0, 1, 0, 0); ctx.drawImage(wings, kind * C + from, 0, to - from, C, from - hinge, 0, to - from, C); ctx.restore(); }
+  ctx.drawImage(wings, kind * C + L, 0, Q - L, C, L, 0, Q - L, C); ctx.restore();
+}
 const kindOf = c => c.wave ? 3 : c.id % 3;
 function cage(x, y, w, h, opened) {
   ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(x - w / 2, y - h / 2, w, h); ctx.strokeStyle = '#c9ced6'; ctx.lineWidth = 1.6; ctx.beginPath();
@@ -127,10 +136,7 @@ function drawBear(b, t) {
 function drawStrike(b, t) {
   const c = tl.chicks.find(q => q.bay === b && q.n === tl.round.targets[b] - 1), p = strikePose(b, t - opens[b]), kind = kindOf(c), settle = 1 - clamp((p.size - HEN) / (BIRD - HEN));
   if (inFront(b, t)) { const y = crown(b, 0) - 22, g = ctx.createRadialGradient(p.x, y, 4, p.x, y, 26); g.addColorStop(0, 'rgba(20,9,2,.6)'); g.addColorStop(1, 'rgba(20,9,2,0)'); ctx.fillStyle = g; ctx.fillRect(bayX(b) - 22, y - 26, 44, 52); }   // shade behind the bird, so it reads against the flock
-  if (p.wings > 0) for (const side of [-1, 1]) {
-    ctx.save(); ctx.translate(p.x + side * p.size * 0.3, p.y); ctx.rotate(side * mix(1.1, -0.45, p.wings)); ctx.fillStyle = ['#f4f1ea', '#a9602c', '#8b8d92', '#ffc21f'][kind]; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.ellipse(side * p.size * 0.28 * p.wings, 0, p.size * 0.34 * p.wings + 0.5, p.size * 0.17, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
-  }
+  if (p.wings > 0) { spread(kind, p.x, p.y + p.size * (FEET - 0.42 * 1.2), p.size * 1.2, p.wings, mix(0.5, -0.25, p.wings)); return; }
   ctx.save(); ctx.translate(p.x, p.y + p.size * FEET); ctx.scale(2 - p.squat, p.squat); hen(kind, 0, -p.size * FEET, p.size, UPRIGHT[kind] + restTilt(c) * settle * (t - opens[b] > SPLIT ? 1 : 1 - (t - opens[b]) / SPLIT)); ctx.restore();
 }
 function drawBay(b, t) {
@@ -179,8 +185,8 @@ function drawChick(c, t) {
 }
 function drawCannon(t) {
   const last = tl.chicks.reduce((a, c) => c.from <= t && c.from > a ? c.from : a, -999), kick = clamp(1 - (t - last) / 90) * 4;
-  for (const [y, h, col] of [[-22, 44, INK], [-19, 38, '#8d9199'], [-15, 14, '#b9bdc4'], [-13, 4, '#d9dce1']]) { ctx.fillStyle = col; ctx.fillRect(-10, MOUTH[1] + y, MOUTH[0] + 4 - kick, h); }
-  box(MOUTH[0] - 9 - kick, MOUTH[1] - 27, 12, 54, 3, '#9da1a9', 3);
+  if (ready(pipe)) for (let y = FLOOR + 32; y > MOUTH[1]; y -= 8) ctx.drawImage(pipe, 0, 0, pipe.naturalWidth, pipe.naturalHeight, -1, y - 8, 12, 8.5);   // feeds the barrel from the machine
+  if (ready(barrel)) { const h = 58, w = h * barrel.naturalWidth / barrel.naturalHeight; ctx.drawImage(barrel, MOUTH[0] + 20 - w - kick, MOUTH[1] - h * 0.5, w, h); }
   box(4, MOUTH[1] + 33, 48, 26, 8, 'rgba(42,22,8,.88)', 2); text(String(state.cannon), 28, MOUTH[1] + 47, 19, CREAM, 0);
   if (state.reserve > 0) { hen(3, PERCH[0], PERCH[1], 34, Math.sin(wall / 180) * 0.08); box(PERCH[0] + 18, PERCH[1] - 13, 46, 26, 8, 'rgba(42,22,8,.88)', 2); text('+' + state.reserve, PERCH[0] + 41, PERCH[1] + 1, 17, GOLD, 0); }
 }
@@ -206,13 +212,13 @@ function drawRescue() {
   const up = ease(clamp((v - 0.04) / 0.26)), away = ease(clamp((v - 0.8) / 0.16)), x = mix(mix(from[0], mid[0], up), PERCH[0], away), y = mix(mix(from[1], mid[1], up), PERCH[1], away) - Math.sin(clamp(up) * Math.PI) * 30, size = mix(mix(18, 150, up), 34, away);
   const glow = up * (1 - away); if (glow > 0.05) { const g = ctx.createRadialGradient(x, y, 10, x, y, 130); g.addColorStop(0, `rgba(255,214,90,${0.55 * glow})`); g.addColorStop(1, 'rgba(255,214,90,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 588); }
   ctx.globalAlpha = glow; cage(mid[0] - 92, mid[1] + 40, 52, 58, true); ctx.globalAlpha = 1;
-  hen(3, x, y, size, Math.sin(wall / 70) * 0.1 * (1 - v * 0.6));
+  if (v < 0.07 || v > 0.94) hen(3, x, y, size, 0); else spread(3, x, y, size * 1.2, clamp((v - 0.07) / 0.1) * clamp((0.94 - v) / 0.08), Math.sin((wall - p.from) / 62) * mix(0.55, 0.14, up));   // beats its wings on the way up
   const show = clamp((v - 0.3) / 0.05) * clamp((0.82 - v) / 0.05); if (show > 0 && p.extra) { ctx.globalAlpha = show; text('+' + p.extra, mid[0], mid[1] + 112, 58, GOLD, 8); text('more chicks this round', mid[0], mid[1] + 152, 15, CREAM, 4); ctx.globalAlpha = 1; }
 }
 function draw() {
   const t = R.boardTime(tl, wall), reload = tl.events.find(e => e.type === 'reload'), k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, W, H);
-  const g = ctx.createLinearGradient(0, FLOOR, 0, H); g.addColorStop(0, '#6b3d1c'); g.addColorStop(1, '#3a1e0c'); ctx.fillStyle = g; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+  const g = ctx.createLinearGradient(0, FLOOR, 0, H); g.addColorStop(0, '#6b3d1c'); g.addColorStop(1, '#3a1e0c'); ctx.fillStyle = g; ctx.fillRect(0, FLOOR, W, H - FLOOR); if (ready(machine)) ctx.drawImage(machine, 0, FLOOR + 32, W, H - FLOOR - 32);
   const shift = reload && wall >= reload.t && wall < reload.t + 260 ? Math.sin((wall - reload.t) / 260 * Math.PI) * 3 : 0;
   ctx.save(); ctx.translate(0, shift);
   shelf = tl.round.targets.map((_, b) => shelfAt(b, t));
