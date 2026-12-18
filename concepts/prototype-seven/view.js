@@ -53,10 +53,11 @@ document.body.className = review ? 'review' : 'player';
 let rate = 1, stakeCents = 100, ended = null;                       // ended: called once when a played round is over
 let mode = review ? 'recorded' : 'test17', pace = 'recorded', tl, state, wall = 0, running = false, paused = false, slow = false, points = [], opens = {}, lastNow = 0;
 const START_BALANCE = 2000;
-function load() {
-  tl = R.buildTimeline(Object.assign({}, R.ROUNDS[mode], { stake: stakeCents }), pace === 'recorded' ? null : R.PACES[pace]);
+function load(prepared) {
+  tl = prepared || R.buildTimeline(Object.assign({}, R.ROUNDS[mode], { stake: stakeCents }), pace === 'recorded' ? null : R.PACES[pace]);
   opens = {}; const at = k => tl.events.find(e => e.type === k), seen = [];
   for (const e of tl.events) { if (e.type === 'open') opens[e.bay] = R.boardTime(tl, e.t); }
+  if (prepared) { points = []; reset(); return; }   // checkpoints belong to the two review clips
   const add = (t, name) => seen.push({ t, name }), rescue = tl.pauses[0], reload = at('reload');
   if (pace === 'recorded') add(R.CLIP_START, 'Recording starts');
   add(rescue.from, 'Board held'); add(rescue.from + rescue.dur * 0.5, 'Rescue shown'); add(rescue.from + rescue.dur, 'Board resumes');
@@ -69,7 +70,7 @@ function load() {
   points = seen; reset();
 }
 function reset() { wall = 0; running = false; paused = false; state = R.newState(); sync(); }
-function start() { if (running) return; reset(); running = true; sfx.wake(); sync(); }
+function start() { if (running) return; reset(); running = true; R.advance(tl, state, 0); sfx.wake(); sync(); }
 function seek(t) { wall = Math.min(t, tl.end); state = R.stateAt(tl, wall); running = true; paused = true; sync(); }
 function step(dir) {
   const now = running ? wall : -1, list = dir > 0 ? points : points.slice().reverse();
@@ -184,7 +185,7 @@ function drawCannon(t) {
   if (state.reserve > 0) { hen(3, PERCH[0], PERCH[1], 34, Math.sin(wall / 180) * 0.08); box(PERCH[0] + 18, PERCH[1] - 13, 46, 26, 8, 'rgba(42,22,8,.88)', 2); text('+' + state.reserve, PERCH[0] + 41, PERCH[1] + 1, 17, GOLD, 0); }
 }
 function drawTravel(t) {                                           // count markers go to the meter, coins to the round total
-  if (review) for (const m of tl.marks) if (t >= m.from && t < m.to) { const v = ease((t - m.from) / (m.to - m.from)), x = mix(bayX(m.bay) - 21, METER[0] + 14, v) - Math.sin(v * Math.PI) * 26, y = mix(FLOOR - 70, METER[1] + 7, v); ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 7); ctx.fillStyle = '#8fe3ff'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke(); }
+  if (review || tl.round.meterStart) for (const m of tl.marks) if (t >= m.from && t < m.to) { const v = ease((t - m.from) / (m.to - m.from)), x = mix(bayX(m.bay) - 21, METER[0] + 14, v) - Math.sin(v * Math.PI) * 26, y = mix(FLOOR - 70, METER[1] + 7, v); ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 7); ctx.fillStyle = '#8fe3ff'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke(); }
   for (const c of tl.coins) {
     if (t < c.from) continue; const age = t - c.from, x = bayX(c.bay);
     if (age < 900) { ctx.globalAlpha = clamp((900 - age) / 200); text('+' + money(c.cents), x + (c.bay < R.BAYS - 1 ? 33 : -33), FLOOR - 58, 17, GOLD); ctx.globalAlpha = 1; }
@@ -224,15 +225,15 @@ function draw() {
   if (running) { for (const c of tl.chicks) if (t < c.to) drawChick(c, t); for (let b = 0; b < R.BAYS; b++) if (striking(b, t) && inFront(b, t)) drawStrike(b, t); drawNeeds(); }
   ctx.restore();
   drawCannon(t);
-  if (review) drawMeter();                                         // the meter waits for the decision on free spins
+  if (review || (running && tl.round.meterStart && !state.done)) drawMeter();
   if (running) { drawTravel(t); drawRescue(); }
 }
 
 // ---------- interface ----------
 const put = (id, str) => { const e = $(id); if (e.textContent !== str) e.textContent = str; };
 function sync() {
-  if (!running) state.cannon = 100;
-  if (!review) { put('won', money(state.shown)); if (window.flockPlayer) flockPlayer.sync(); return; }
+  if (!running) state.cannon = tl.round.waves[0].bays.length;
+  if (!review) { if (window.flockPlayer) flockPlayer.sync(); return; }
   const s = state, ended = running && wall >= tl.end, settled = s.settlements ? s.won : 0;
   put('bal', money(START_BALANCE - s.staked + settled)); put('won', money(s.shown)); put('stake', money(tl.round.stake));
   put('msg', !running ? 'One bet, 100 chicks. Fill a shelf and it breaks.' : !ended ? '' : tl.cut ? 'The recording ends here. Nothing is settled.' : `Round over. ${s.won > tl.round.stake ? 'Win' : 'Returned'} ${money(s.won)}`);
@@ -255,7 +256,7 @@ const phase = () => {                                              // what the B
   if (!running) return 'ready'; if (wall >= tl.end) return 'settled'; const r = tl.events.find(e => e.type === 'reload');
   return r && wall >= r.t && state.cannon >= 0 && !tl.chicks.some(c => c.wave === 1 && R.boardTime(tl, wall) >= c.from) ? 'reloading' : 'playing';
 };
-window.sevenBay = { seek, start, review, phase, sfx, play(cents, done) { stakeCents = cents; load(); ended = done; start(); }, rate: n => { rate = n; }, points: () => points, state: () => state, wall: () => wall, end: () => tl.end, timeline: () => tl,
+window.sevenBay = { seek, start, review, phase, sfx, play(cents, done, prepared) { stakeCents = cents; load(prepared); ended = done; start(); }, rate: n => { rate = n; }, points: () => points, state: () => state, wall: () => wall, end: () => tl.end, timeline: () => tl,
   // for tests: where the striking bird's feet and the bear's crown are at a wall time
   shelf: (b, at) => shelfAt(b, R.boardTime(tl, at)),
   strike: (b, at) => { const s = R.boardTime(tl, at) - opens[b], p = strikePose(b, s); return { since: s, x: p.x, y: p.y, size: p.size, feet: p.y + p.size * FEET, crown: crown(b, s), rest: slot(b, tl.round.targets[b] - 1, FLOOR) }; } };

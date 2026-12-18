@@ -50,6 +50,7 @@
   #card button { height:54px; font-size:16px; width:100%; } #card button.go { background:var(--green); color:#06210e; margin-bottom:10px; }
   #card a { color:var(--gold); display:block; padding:14px 0 4px; text-align:center; font-size:14px; }
 </style>
+<link rel="stylesheet" href="bonus.css">
 </head>
 <body class="player">
 <div id="stage">
@@ -63,13 +64,51 @@
   <div id="right" class="review-only"><div><button id="pause">Pause</button><button id="slow" aria-pressed="false">Slow</button></div>
     <select id="pace" aria-label="Pace"><option value="recorded">Recorded pace</option><option value="reveal">Short reveal</option><option value="travel">Fast travel</option></select></div>
   <div id="steps" class="review-only"><button id="prev" aria-label="Previous checkpoint">&#9664;</button><span id="point"></span><button id="next" aria-label="Next checkpoint">&#9654;</button></div>
+  <button class="player-only" id="p-bonus" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M3 11H29V17H3ZM5 17V28H27V17M16 11V28M16 11C0 10 11 -4 16 11C32 10 21 -4 16 11Z"/></svg><span id="bonus-label">Buy Bonus</span></button>
   <button id="menu" class="player-only">Menu</button>
   <div id="row" class="player-only"><button id="p-stake">Stake</button><button id="p-bet"></button><button id="p-auto"></button></div>
   <div id="sheet" class="player-only"><div id="card" role="dialog" aria-modal="true"></div></div>
 </div>
+<dialog id="bonus" aria-labelledby="bonus-title">
+  <div class="shop">
+    <header>
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M3 11H29V17H3ZM5 17V28H27V17M16 11V28M16 11C0 10 11 -4 16 11C32 10 21 -4 16 11Z"/></svg>
+      <h1 id="bonus-title">Buy Bonus</h1><span>Play money</span>
+      <button id="bonus-off" hidden>Turn off</button>
+      <button id="bonus-close" aria-label="Close Buy Bonus" autofocus>×</button>
+    </header>
+    <div class="catalog">
+      <nav aria-label="Types of bonus">
+        <button data-filter="all">All</button>
+        <button data-filter="boosts">Boosts</button>
+        <button data-filter="bonuses">Bonuses</button>
+      </nav>
+      <div id="offers" role="group" aria-label="Choose one"></div>
+    </div>
+    <footer>
+      <div class="explain" aria-live="polite">
+        <div id="bonus-icon"></div>
+        <div><h2 id="bonus-name"></h2><p id="bonus-description"></p><p id="bonus-terms"></p></div>
+      </div>
+      <div class="checkout">
+        <div class="wallet"><small>Balance (USD)</small><b id="bonus-balance"></b></div>
+        <div class="stepper">
+          <button id="bonus-less" aria-label="Lower stake">−</button>
+          <label><small>Cost</small><b id="bonus-cost"></b><small id="bonus-stake"></small>
+            <select id="bonus-picker" aria-label="Base stake"></select>
+          </label>
+          <button id="bonus-more" aria-label="Raise stake">+</button>
+        </div>
+        <button id="bonus-activate">Activate</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
 <script src="round.js"></script>
 <script src="sound.js"></script>
 <script src="view.js"></script>
+<script src="bonus.js"></script>
+<script src="shop.js"></script>
 <script src="player.js"></script>
 </body>
 </html>

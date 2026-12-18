@@ -87,3 +87,9 @@ Emulated Pixel 5 over a whole +17 round, installed Chrome: about 70 frames per s
 - The jingle plays only when a round returns more than it cost. Otherwise the bears chuckle.
 
 The sounds and the music were generated with Higgsfield (18 December 2026, about 28 credits). `sound-fx.js` and `sound-music.js` hold them, about 400 KB together, and are only fetched when sound is on. Levels were set by measurement; nobody has judged them by ear yet.
+
+## Buy Bonus
+
+Three choices, with placeholder prices: Chick Boost (120 chicks, 3x the stake), Head Start (meter from 45, 4 free spins at 80, 3x) and Flock Attack (4 free spins at once, 100x). Activate only chooses; the price is paid by a separate tap on Bet. Autoplay cannot be started while a choice is active. Every round is a fixed example from `bonus.js`, with no draw and no RTP.
+
+Free spins exist only inside these choices. The win jingle compares the whole purchase with its price.

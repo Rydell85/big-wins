@@ -22,8 +22,9 @@ function cues(e, s, tl, m) {
       const big = e.cents >= 3 * stake; add('bonk', 1, big ? 0.85 : 1); add('grunt', big ? 1 : 0.8, big ? 0.88 : 1.08, 45); add('boing', 0.8, big ? 0.95 : 1.1, 75); break; }
     case 'cash': add('coin', 0.9); break;
     case 'reload': add('load', 1); break;
-    case 'settle':                                        // the jingle is for a real win only: never for getting back the stake or less
-      if (s.won > Math.max(s.staked, stake)) add('win', 1); else add('laugh', 0.6); break;
+    case 'settle': {                                      // the jingle is for a real win only: never for getting back the price or less
+      const q = tl.round.session || { cost: Math.max(s.staked, stake), before: 0, last: true };
+      if (!q.last) { add('cheep', 0.9); add('flap', 0.5, 1, 250); } else if (q.before + s.won > q.cost) add('win', 1); else add('laugh', 0.6); break; }   // a chick calls the next free spin
   }
   return out;
 }
