@@ -83,16 +83,9 @@ function tick(now) {
   draw(); requestAnimationFrame(tick);
 }
 
-// ---------- sound (synthesised, off until asked for) ----------
-const sfx = (() => {
-  let ac = null, on = false; const last = {};
-  const tone = (f0, f1, dur, type, vol, delay = 0) => { const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.02); };
-  const list = { launch: () => tone(240, 110, 0.09, 'sine', 0.08), land: () => tone(200, 130, 0.05, 'triangle', 0.06), open: () => { tone(150, 50, 0.25, 'sawtooth', 0.1); tone(900, 200, 0.12, 'square', 0.03); },
-    rescue: () => [523, 659, 880].forEach((f, i) => tone(f, f, 0.2, 'triangle', 0.09, i * 0.12)), award: () => tone(340, 120, 0.18, 'sine', 0.14), cash: () => tone(990, 1320, 0.12, 'triangle', 0.07), load: () => tone(500, 620, 0.04, 'sine', 0.05), meter: () => tone(1200, 1200, 0.03, 'sine', 0.02) };
-  return { wake() { if (on && !ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac && ac.state === 'suspended') ac.resume(); },
-    toggle() { on = !on; this.wake(); return on; }, play(n) { if (!on || !ac || !list[n]) return; const t = performance.now(); if (t - (last[n] || 0) < 45) return; last[n] = t; list[n](); } };
-})();
-const sound = e => sfx.play(e.type);
+// ---------- sound: see sound.js. On in the player view from the first tap, off in the review view until asked for ----------
+const sfx = FlockSound.player(!review);
+const sound = (e, s) => sfx.event(e, s, tl, slow ? 4 : 1 / rate);
 
 // ---------- drawing ----------
 function box(x, y, w, h, r, fill, line) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (line) { ctx.strokeStyle = INK; ctx.lineWidth = line; ctx.stroke(); } }

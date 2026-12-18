@@ -43,7 +43,7 @@ function menuSheet() {
   open(`<h2>Flock Drop</h2><p>One bet fires 100 chicks at seven shelves. Fill a shelf and it breaks: the flock lands on the bear and you win its multiplier. A freed chick brings more chicks in the same round, at no extra cost.</p>
     <p>Prototype with play money. Every bet plays the same example round.</p><button data-sound>Sound: ${soundOn ? 'on' : 'off'}</button><a href="?view=review">Review tools</a><button data-close>Close</button>`);
 }
-let soundOn = false;
+let soundOn = G.sfx.on();
 $('sheet').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (e.target === $('sheet') || (b && 'close' in b.dataset)) return close();

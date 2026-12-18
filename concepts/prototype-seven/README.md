@@ -76,3 +76,14 @@ Measured on the +17 test, from the tap:
 ## Frame rate
 
 Emulated Pixel 5 over a whole +17 round, installed Chrome: about 70 frames per second with the processor slowed four times, 36 slowed six times. Readings swing by a third between runs. The page halves its drawing resolution by itself when it falls behind. It has not been run on a real phone, and its sound has not been heard.
+
+## Sound
+
+`sound.js` turns the round's events into sounds. It follows the event clock, so a round always sounds the same. In the player view sound is on from the first tap and can be switched off under Menu; the choice is remembered. It stops when the page is hidden. In the review view it is off until the note button is pressed.
+
+- Landings rise in pitch as a shelf fills, and the wood creaks on the last three places.
+- A break is a crack, then a thump, a grunt and a spring when the bird hits the bear.
+- The music goes down while a rescue is shown.
+- The jingle plays only when a round returns more than it cost. Otherwise the bears chuckle.
+
+The sounds and the music were generated with Higgsfield (18 December 2026, about 28 credits). `sound-fx.js` and `sound-music.js` hold them, about 400 KB together, and are only fetched when sound is on. Levels were set by measurement; nobody has judged them by ear yet.
