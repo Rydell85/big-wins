@@ -5,7 +5,7 @@ const R = window.FlockRound, W = 360, H = 720, $ = id => document.getElementById
 const cv = $('c'), ctx = cv.getContext('2d'), FONT = '"Trebuchet MS",system-ui,sans-serif', INK = '#2a1608', CREAM = '#fff3d6', GOLD = '#ffc83a';
 const image = src => { const i = new Image(); i.src = src; return i; };
 const wings = image('spread.png'), barrel = image('barrel.png'), pipe = image('pipe.png'), machine = image('machine.jpg');
-const hens = image('../prototype/hens.png'), bears = image('../prototype/bears.png');
+const hens = image('../prototype/hens.png'), bears = image('bears.png');
 const money = c => (c / 100).toFixed(2), clamp = v => Math.max(0, Math.min(1, v)), ease = v => v * v * (3 - 2 * v), mix = (a, b, v) => a + (b - a) * v;
 
 // ---------- layout ----------
@@ -124,13 +124,13 @@ function drawCap(x, y, angle) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.fillStyle = '#d8452b';
   ctx.beginPath(); ctx.arc(0, 0, 7, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); box(-12, -1.5, 14, 3.5, 1.7, '#a92f1b', 1.2); ctx.restore();
 }
-const HEAD = [[-4.5, 2], [-1, 4], [-5, 5], [4.5, 7]];              // top of the head in each bear picture, from the top centre
+const HEAD = [0, 3];                                               // top of the square head, from the top centre; the same in every bear picture
 function drawBear(b, t) {
   if (!bears.complete || !bears.naturalWidth) return;
   const x = bayX(b), y = shelf[b], s = opens[b] != null ? t - opens[b] : -1, h = s < 0 ? -1 : s - contact(b);
-  const cell = h >= 0 ? (h < 300 ? 2 : 3) : state.done ? 1 : 0, k = h >= 0 ? squash(b, s) : 1, jolt = h >= 0 && h < 120 ? Math.sin(h / 12) * 1.5 : 0, tall = BEAR * k, wide = BEAR * (1 + (1 - k) * 0.35);
-  ctx.save(); ctx.beginPath(); ctx.rect(x - BAYW / 2 + 2, y, BAYW - 4, FLOOR - y); ctx.clip(); ctx.drawImage(bears, cell * 160, 0, 160, 160, x - wide / 2 + jolt, FLOOR - tall, wide, tall); ctx.restore();
-  const on = [x + HEAD[h >= 0 ? 0 : cell][0], FLOOR - BEAR + HEAD[h >= 0 ? 0 : cell][1]];
+  const cell = h >= 0 ? (h < 300 ? 2 : 3) : state.done ? 1 : 0, k = h >= 0 ? squash(b, s) : 1, jolt = h >= 0 && h < 120 ? Math.sin(h / 12) * 1.5 : 0, tall = BEAR * k, wide = BEAR * 1.125 * (1 + (1 - k) * 0.35);
+  ctx.save(); ctx.beginPath(); ctx.rect(x - BAYW / 2 + 2, y, BAYW - 4, FLOOR - y); ctx.clip(); ctx.drawImage(bears, cell * 180, 0, 180, 160, x - wide / 2 + jolt, FLOOR - tall, wide, tall); ctx.restore();
+  const on = [x + HEAD[0], FLOOR - BEAR + HEAD[1]];
   if (h < 0) drawCap(on[0], on[1], -0.12); else { const u = clamp(h / 600); drawCap(mix(on[0], x + 15, u), mix(on[1], FLOOR - 3, u) - 34 * 4 * u * (1 - u), -0.12 + u * 5.6); }   // the cap lands last
 }
 function drawStrike(b, t) {

@@ -82,7 +82,7 @@ const expectedCues = { rescueShown: true, amountShown: true, coinsShown: true };
         const at = async t => { sevenBay.seek(t); await new Promise(r => requestAnimationFrame(() => { used = []; requestAnimationFrame(() => setTimeout(r)); })); return used; };
         const tl = sevenBay.timeline(), rescue = tl.pauses[0], birds = u => u.filter(d => d[0] === 'spread.png').length / 3, names = u => ['barrel.png', 'pipe.png', 'machine.jpg'].filter(n => u.some(d => d[0] === n)).length;
         const before = await at(rescue.from - 50), n = names(before), idle = birds(before), shown = birds(await at(rescue.from + rescue.dur / 2)), bounce = birds(await at(tl.events.find(e => e.type === 'award').t + 230));
-        C.drawImage = drawImage; return { loaded: [wings, barrel, pipe, machine].every(ready), n, idle, shown, bounce };
+        C.drawImage = drawImage; return { loaded: [wings, barrel, pipe, machine, bears].every(ready) && bears.naturalWidth === 720, n, idle, shown, bounce };
       });
       is(`pictures ${url || 'player'}: loaded, cannon and machine drawn, one spread-wing chick in the rescue and in the bounce`, [got, missing], [{ loaded: true, n: 3, idle: 0, shown: 1, bounce: 1 }, []]); await p.close();
     };

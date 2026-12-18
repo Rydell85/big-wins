@@ -14,6 +14,7 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Document the seven-bay round, rescue timing, same-board reinforcements and proposed mobile betting controls for the gameplay prototype. [Codex]
 - [ ] Build the deterministic seven-bay replay from `concepts/flock-drop-round-flow.md`: the recorded round and the +17 test. [Claude]
 - [ ] New pictures for the seven-bay replay, approved by the owner: a painted cannon with its machine and feed pipe, and a spread-wing chick in every colour. [Claude]
+- [ ] Square bear for the seven-bay replay, drawn like the chickens, asked for by the owner. [Claude]
 - [ ] Compare the seven-bay replay with the recording, verify the rescue and award cues, and document the visual targets. [Codex]
 
 ## Waiting on the owner
