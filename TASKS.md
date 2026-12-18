@@ -13,6 +13,7 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Tidy the end bear prize across the five RTP options, so it forms a sensible series. Needs finer prize steps; keep payouts in whole cents.
 - [ ] Document the seven-bay round, rescue timing, same-board reinforcements and proposed mobile betting controls for the gameplay prototype. [Codex]
 - [ ] Build the deterministic seven-bay replay from `concepts/flock-drop-round-flow.md`: the recorded round and the +17 test. [Claude]
+- [ ] New pictures for the seven-bay replay, approved by the owner: a painted cannon with its machine and feed pipe, and a spread-wing chick in every colour. [Claude]
 - [ ] Compare the seven-bay replay with the recording, verify the rescue and award cues, and document the visual targets. [Codex]
 
 ## Waiting on the owner
@@ -20,7 +21,7 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Confirm that the middle and end lids pay as well as the bears. The end lid alone (23x) currently triggers the BIG WIN.
 - [ ] Confirm the target market (Kenya, men 18 to 30, is a placeholder).
 - [ ] Run the player test: do people understand lids, bears and the two amounts without reading rules?
-- [ ] Decide whether Flock Drop has free spins. The seven-bay player view hides the meter until then.
+- [ ] Decide whether Flock Drop has free spins. Asked 18 Dec 2026: not now. The seven-bay player view hides the meter until then.
 
 ## Done
 
