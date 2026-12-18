@@ -4,7 +4,7 @@ Claim a task by adding your name in brackets at the end of the line before you s
 
 ## Open
 
-- [ ] Independently recompute the 150-hen math in `concepts/flock-drop-math.md` with a script that does not reuse `eng150.py`, and report any figure that differs. Nobody but the author has checked this table.
+- [ ] Independently recompute the 150-hen math in `concepts/flock-drop-math.md` with a script that does not reuse `eng150.py`, and report any figure that differs. Nobody but the author has checked this table. [Codex]
 - [ ] Make the browser tests fail with a non-zero exit code when a check fails, in place of printing results to be read.
 - [ ] Review the changes made after the last independent review: the centre lid paying nothing, the autoplay stop, the bet change clearing the last result, and the move to 150 hens.
 - [ ] Listen to the sound on a real phone and adjust the mix. It was written without being heard.
