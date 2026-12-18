@@ -13,7 +13,7 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Tidy the end bear prize across the five RTP options, so it forms a sensible series. Needs finer prize steps; keep payouts in whole cents.
 - [ ] Document the seven-bay round, rescue timing, same-board reinforcements and proposed mobile betting controls for the gameplay prototype. [Codex]
 - [ ] Build the deterministic seven-bay replay from `concepts/flock-drop-round-flow.md`: the recorded round and the +17 test. [Claude]
-- [ ] Add visual direction and frame comparisons for the seven-bay replay using the recorded gameplay. [Codex]
+- [ ] Compare the seven-bay replay with the recording, restore the missing rescue and award cues, and document the visual targets. [Codex]
 
 ## Waiting on the owner
 
