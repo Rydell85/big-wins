@@ -5,7 +5,7 @@ const PAGE = 'file://' + path.resolve(__dirname, '../prototype/index.html');
 const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 const { chromium } = require('playwright');
 (async () => {
-  const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 })).newPage(); const errs = [];
+  const b = await chromium.launch({ channel: process.env.CHANNEL, args: ['--mute-audio'] }); const p = await (await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 })).newPage(); const errs = [];
   p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   await p.goto(PAGE); await p.waitForTimeout(600); await p.screenshot({ path: path.join(OUT, 'c_idle.png') });
   await p.evaluate(() => flockDrop.seed(4242));

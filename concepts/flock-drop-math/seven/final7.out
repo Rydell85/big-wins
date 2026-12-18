@@ -1,0 +1,21 @@
+board by board: return of an ordinary bet, and of a 120-chick round in stakes
+   18%  targets [15, 20, 30, 5, 25, 20, 15]  cages [4]    83.45%  2.106x
+   20%  targets [10, 20, 30, 30, 25, 20, 15]  cages [2, 5]   103.67%  3.184x
+   16%  targets [15, 15, 25, 30, 30, 25, 15]  cages [4, 5]   100.26%  3.076x
+   16%  targets [15, 15, 30, 30, 30, 25, 15]  cages [2, 4]    98.58%  3.165x
+   18%  targets [15, 20, 20, 30, 25, 25, 15]  cages [4, 5]    95.76%  2.946x
+   12%  targets [15, 20, 20, 30, 25, 20, 15]  cages [4, 6]    93.30%  2.798x
+
+ordinary bet: RTP 96.002%  above bet 29.0%  exactly the bet 7.2%  less than the bet 38.2%  nothing 25.6%
+  3x or more: 1 in 8  5x or more: 1 in 36  10x or more: 1 in 42  13x or more: 1 in 527  20x or more: 1 in 24,185  top 28.2x
+120-chick round: 2.8803x
+Head Start: 49.98% reach 80 from 45
+
+Chick Boost                        price   3.0x  RTP  96.009%  above price  36.9%  under half  51.1%  nothing  1.379%  5x the price: 1 in 112
+Head Start from 45                 price   7.0x  RTP  95.982%  above price  39.3%  under half  50.5%  nothing 25.645%  5x the price: 1 in 259
+Flock Attack                       price  12.0x  RTP  96.009%  above price  38.0%  under half  22.8%  nothing  0.000%  5x the price: 1 in 529,674
+Flock Attack, bears pay 8x as much price  96.0x  RTP  96.009%  above price  38.0%  under half  22.8%  nothing  0.000%  5x the price: 1 in 529,674
+
+the prices in the prototype today, with these boards
+Head Start at 3x                   price   3.0x  RTP 223.959%  above price  49.5%  under half  47.2%  nothing 25.645%  5x the price: 1 in 6
+Flock Attack at 100x               price 100.0x  RTP  11.521%  above price   0.0%  under half 100.0%  nothing  0.000%  5x the price: never
