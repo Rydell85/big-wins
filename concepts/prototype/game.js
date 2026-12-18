@@ -351,11 +351,12 @@ function fillTable() {
 $('bet').addEventListener('click', () => startRound());
 $('minus').addEventListener('click', () => setStake(S.stakeIx - 1));
 $('plus').addEventListener('click', () => { if (S.balance >= (STAKES[S.stakeIx + 1] || Infinity)) setStake(S.stakeIx + 1); });
-$('auto').addEventListener('click', () => {               // during the dead time the tap still counts; afterRound() starts the round
+$('auto').addEventListener('click', () => {
+  if (!S.auto && locked()) return;                         // the dead time also blocks arming autoplay, which would bet by itself; Stop always works
   S.auto = !S.auto; syncUI(); if (S.auto && !S.round && !locked() && !startRound()) { S.auto = false; syncUI(); }
 });
 $('sound').addEventListener('click', () => { $('sound').classList.toggle('off', !sfx.toggle()); });
-$('big').addEventListener('click', closeBig);              // a tap closes the celebration and never places a bet
+$('big').addEventListener('click', () => { closeBig(); S.lockUntil = performance.now() + DEAD_MS; });   // a tap closes the celebration; a second tap right after it must not reach the buttons below
 $('info').addEventListener('click', () => { S.auto = false; fillTable(); $('rtp').value = S.rtp; $('panel').style.display = 'block'; syncUI(); });
 $('close').addEventListener('click', () => { $('panel').style.display = 'none'; syncUI(); });
 const refill = () => { S.balance = 2000; setMsg('', ''); syncUI(); };
