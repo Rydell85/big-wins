@@ -15,6 +15,7 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Build the deterministic seven-bay replay from `concepts/flock-drop-round-flow.md`: the recorded round and the +17 test. [Claude]
 - [ ] New pictures for the seven-bay replay, approved by the owner: a painted cannon with its machine and feed pipe, and a spread-wing chick in every colour. [Claude]
 - [ ] Compare the seven-bay replay with the recording, verify the rescue and award cues, and document the visual targets. [Codex]
+- [ ] Prototype and document a Buy Bonus selector with two boosts and a direct bonus in the seven-bay replay. [Codex]
 
 ## Waiting on the owner
 
