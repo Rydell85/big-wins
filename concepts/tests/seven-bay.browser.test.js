@@ -5,6 +5,44 @@
 const path = require('path'), fs = require('fs'), { chromium } = require('playwright'), ref = require('./round-flow-reference.json');
 const PAGE = 'file://' + path.resolve(__dirname, '../prototype-seven/index.html').replace(/\\/g, '/'), OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 let failed = 0; const is = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) failed++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ` got ${JSON.stringify(got)} want ${JSON.stringify(want)}`}`); };
+// A pause and a payout can both occur in state while nothing reaches the canvas.
+// Inspect actual drawing commands during a paused frame in the two review replays and player mode.
+async function visibleCues() {
+  const ctx = document.getElementById('c').getContext('2d');
+  const fillText = ctx.fillText, ellipse = ctx.ellipse;
+  const labels = [];
+  let coins = 0;
+  ctx.fillText = function (label, ...args) {
+    if (this.globalAlpha > 0) labels.push(String(label));
+    return fillText.call(this, label, ...args);
+  };
+  ctx.ellipse = function (...args) {
+    if (this.fillStyle === '#ffc83a' && this.globalAlpha > 0) coins++;
+    return ellipse.apply(this, args);
+  };
+  const frame = async ms => {
+    labels.length = 0;
+    coins = 0;
+    sevenBay.seek(ms);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  };
+  try {
+    const events = sevenBay.timeline().events;
+    const rescue = events.find(e => e.type === 'rescue');
+    const award = events.find(e => e.type === 'award' && e.kind === 'bear');
+    await frame(rescue.t + rescue.dur / 2);
+    const rescueShown = labels.includes('+' + rescue.extra);
+    await frame(award.t + 25);
+    const amountShown = labels.includes('+' + (award.cents / 100).toFixed(2));
+    await frame(award.t + 600);
+    return { rescueShown, amountShown, coinsShown: coins > 0 };
+  } finally {
+    ctx.fillText = fillText;
+    ctx.ellipse = ellipse;
+  }
+}
+
+const expectedCues = { rescueShown: true, amountShown: true, coinsShown: true };
 (async () => {
   const b = await chromium.launch({ channel: process.env.CHANNEL, args: ['--mute-audio'] });
   try {
@@ -28,20 +66,13 @@ let failed = 0; const is = (name, got, want) => { const ok = JSON.stringify(got)
         is('bay 2: the bird that broke the shelf has its feet on the bear', near(hit.feet, hit.crown, 1), true);
         is('bay 2: it bounces 20 to 24 pixels', hit.y - apex.y >= 20 && hit.y - apex.y <= 24, true); is('bay 2: it ends in its own place in the pile', [near(rest.x, rest.rest[0], 0.1), near(rest.y, rest.rest[1], 0.1), rest.size], [true, true, 17]);
       }
-      is(`${round}: seeking to the end shows the same as playing`, await read(), played); is(`${round}: no page errors`, errors, []); await p.close(); return played;
-    };
-    // what is really painted: the texts and coins of one frame, in both views
-    const painted = async (name, url, extra, award) => {
-      const p = await b.newPage({ viewport: { width: 390, height: 844 } }); await p.goto(PAGE + url, { waitUntil: 'load' });
-      const got = await p.evaluate(async () => {
-        const C = CanvasRenderingContext2D.prototype, fillText = C.fillText, ellipse = C.ellipse; let texts = [], coins = 0;
-        C.fillText = function (s, ...a) { texts.push(s); return fillText.call(this, s, ...a); }; C.ellipse = function (...a) { if (a[3] === 6) coins++; return ellipse.apply(this, a); };
-        const at = t => { sevenBay.seek(t); return new Promise(r => requestAnimationFrame(() => { texts = []; coins = 0; requestAnimationFrame(() => setTimeout(() => r({ texts, coins }))); })); };
-        const tl = sevenBay.timeline(), rescue = tl.pauses[0], award = tl.events.find(e => e.type === 'award').t;
-        const shown = await at(rescue.from + rescue.dur / 2), hit = await at(award + 100), flying = await at(award + 700); return { shown: shown.texts, hit: hit.texts, coins: flying.coins };
-      });
-      is(`${name}: the rescue shows the extra chicks`, [got.shown.includes(extra), got.shown.includes('more chicks this round')], [true, true]);
-      is(`${name}: the award is shown at the hit, then carried as coins`, [got.hit.includes(award), got.coins > 0], [true, true]); await p.close();
+      const sink = await p.evaluate(() => { const ys = [sunk(25, 9), ...[1850, 4095, 6250].map(t => sevenBay.shelf(1, t))],   // nine at rest: at 1.30 s the ninth has only just landed
+        end = sevenBay.end(), worst = []; for (let b = 0; b < 7; b++) for (let t = 0, last = 0; t <= end; t += 16) { const y = sevenBay.shelf(b, t); if (y < last - 1e-9 || y > 483) worst.push([b, t, y]); last = y; } return [ys, worst.length]; });
+      is(`${round}: the bay 2 shelf sinks as in the recording and holds through the rescue`, [near(sink[0][0], 428, 1.5), near(sink[0][1], 441, 1.5), near(sink[0][2], sink[0][1], 0.01), near(sink[0][3], 457, 1.5)], [true, true, true, true]);
+      is(`${round}: no shelf ever rises or reaches its bear`, sink[1], 0);
+      is(`${round}: seeking to the end shows the same as playing`, await read(), played);
+      is(`${round}: rescue, award and coins drawn`, await p.evaluate(visibleCues), expectedCues);
+      is(`${round}: no page errors`, errors, []); await p.close(); return played;
     };
     const paces = async () => {
       for (const round of ['recorded', 'test17']) for (const pace of ['recorded', 'reveal', 'travel']) {
@@ -50,7 +81,12 @@ let failed = 0; const is = (name, got, want) => { const ok = JSON.stringify(got)
         is(`${round} at ${pace} pace loads and ends where it should`, [s, errors], [[round === 'recorded' ? 0 : 1, true, true], []]); await p.close();
       }
     };
-    const [rec, test] = await Promise.all([run('recorded'), run('test17'), painted('review', '?round=recorded', '+23', '+0.20'), painted('player', '', '+17', '+0.20'), paces()]), syn = ref.syntheticTest;
+    const player = await b.newPage({ viewport: { width: 368, height: 656 } });
+    await player.goto(PAGE, { waitUntil: 'load' });
+    await player.click('#p-bet');
+    is('player: rescue, award and coins drawn', await player.evaluate(visibleCues), expectedCues);
+    await player.close();
+    const [rec, test] = await Promise.all([run('recorded'), run('test17'), paces()]), syn = ref.syntheticTest;
     is('recorded: ends during the reload, not settled', rec, { landed: syn.initialLanded, meter: 23, won: 20, debits: 1, settlements: 0, balance: '19.00', shown: '0.20' });
     is('+17: final board and money', test, { landed: syn.expectedLanded, meter: 49, won: 320, debits: 1, settlements: 1, balance: '22.20', shown: '3.20' });
   } finally { await b.close(); }

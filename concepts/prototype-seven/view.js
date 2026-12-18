@@ -8,13 +8,21 @@ const hens = image('../prototype/hens.png'), bears = image('../prototype/bears.p
 const money = c => (c / 100).toFixed(2), clamp = v => Math.max(0, Math.min(1, v)), ease = v => v * v * (3 - 2 * v), mix = (a, b, v) => a + (b - a) * v;
 
 // ---------- layout ----------
-const BAYW = 48, X0 = 12, TOP = 262, FLOOR = 556, HEN = 17, PER_ROW = 3, ROW = 12, MOUTH = [28, 150], PERCH = [28, 100], METER = [92, 44, 176, 14];
+const BAYW = 48, X0 = 12, TOP = 262, FLOOR = 556, HEN = 17, ROW = 10.5, MOUTH = [28, 150], PERCH = [28, 100], METER = [92, 44, 176, 14];
 const bayX = b => X0 + (b + 0.5) * BAYW;
-const shelfY = target => 400 + target * 2.8;                       // a bigger flock gets a deeper bay
+// A shelf sinks under its flock, the same for every chick and a little faster as the wood tires. Bay 2 follows the recording: 428, 441, 457 at 9, 14, 19 chicks.
+function sunk(target, count) {
+  const f = count / target, travel = Math.min(2.72 * target, 87 - 0.7 * target); return 395 + 0.7 * target + travel * (30.5 * f + 37.5 * f * f) / 68;
+}
+function shelfAt(b, t) {                                           // eased landing by landing, on the board clock; it stays where it was when it broke
+  const until = Math.min(t, opens[b] ?? Infinity); let count = 0;
+  for (const c of tl.chicks) if (c.bay === b && c.to < until) count += ease(clamp((until - c.to) / 140)); return sunk(tl.round.targets[b], Math.min(count, tl.round.targets[b]));
+}
+let shelf = [];                                                    // every shelf for the frame being drawn
 const noise = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 function slot(bay, n, base) {                                      // place n in the pile, filled from the base up
-  const row = Math.floor(n / PER_ROW), col = n % PER_ROW;
-  return [bayX(bay) + (col - 1) * 14 + (row % 2 ? 2 : -2) + (noise(n + bay * 31) - 0.5) * 3, base - 8 - row * ROW - noise(n * 3 + bay) * 2];
+  const pair = Math.floor(n / 7), k = n % 7, upper = k > 3, col = upper ? [1, 0, 2][k - 4] : [1, 3, 0, 2][k];   // rows of four and three; the next one drops into a low spot
+  return [bayX(bay) + (upper ? (col - 1) * 11 : (col - 1.5) * 10.6) + (noise(n + bay * 31) - 0.5) * 2.4, base - 8 - (pair * 2 + (upper ? 1 : 0)) * ROW - noise(n * 3 + bay) * 3];
 }
 
 // ---------- the hit: the chick that breaks the shelf goes through it, lands on the bear and bounces ----------
@@ -26,7 +34,7 @@ function squash(b, s) {                                            // height of 
 }
 const crown = (b, s) => FLOOR - BEAR * squash(b, s) + 3;
 function strikePose(b, s) {                                        // s = board time since the shelf gave way
-  const n = tl.round.targets[b] - 1, from = slot(b, n, shelfY(n + 1)), to = slot(b, n, FLOOR), x = bayX(b) - 3, hit = contact(b), h = s - hit, stand = at => crown(b, at) - BIRD * FEET;
+  const n = tl.round.targets[b] - 1, from = slot(b, n, shelfAt(b, opens[b])), to = slot(b, n, FLOOR), x = bayX(b) - 3, hit = contact(b), h = s - hit, stand = at => crown(b, at) - BIRD * FEET;
   const drop = at => from[1] + (at < BOW ? 3 * Math.sin(at / BOW * Math.PI) : 8 * ((at - BOW) / (SPLIT - BOW)) ** 2);
   if (s < SPLIT) return { x: mix(from[0], x, ease(s / SPLIT)), y: drop(s), size: mix(HEN, BIRD, s / SPLIT), wings: 0, squat: 1 };
   if (h < 0) { const u = (s - SPLIT) / (hit - SPLIT); return { x, y: mix(drop(SPLIT), stand(0), 0.3 * u + 0.7 * u * u), size: BIRD, wings: 0, squat: 1 }; }
@@ -110,7 +118,7 @@ function drawCap(x, y, angle) {
 const HEAD = [[-4.5, 2], [-1, 4], [-5, 5], [4.5, 7]];              // top of the head in each bear picture, from the top centre
 function drawBear(b, t) {
   if (!bears.complete || !bears.naturalWidth) return;
-  const x = bayX(b), y = shelfY(tl.round.targets[b]), s = opens[b] != null ? t - opens[b] : -1, h = s < 0 ? -1 : s - contact(b);
+  const x = bayX(b), y = shelf[b], s = opens[b] != null ? t - opens[b] : -1, h = s < 0 ? -1 : s - contact(b);
   const cell = h >= 0 ? (h < 300 ? 2 : 3) : state.done ? 1 : 0, k = h >= 0 ? squash(b, s) : 1, jolt = h >= 0 && h < 120 ? Math.sin(h / 12) * 1.5 : 0, tall = BEAR * k, wide = BEAR * (1 + (1 - k) * 0.35);
   ctx.save(); ctx.beginPath(); ctx.rect(x - BAYW / 2 + 2, y, BAYW - 4, FLOOR - y); ctx.clip(); ctx.drawImage(bears, cell * 160, 0, 160, 160, x - wide / 2 + jolt, FLOOR - tall, wide, tall); ctx.restore();
   const on = [x + HEAD[h >= 0 ? 0 : cell][0], FLOOR - BEAR + HEAD[h >= 0 ? 0 : cell][1]];
@@ -126,7 +134,7 @@ function drawStrike(b, t) {
   ctx.save(); ctx.translate(p.x, p.y + p.size * FEET); ctx.scale(2 - p.squat, p.squat); hen(kind, 0, -p.size * FEET, p.size, UPRIGHT[kind] + restTilt(c) * settle * (t - opens[b] > SPLIT ? 1 : 1 - (t - opens[b]) / SPLIT)); ctx.restore();
 }
 function drawBay(b, t) {
-  const { targets, bears: value, cages, stake } = tl.round, x = bayX(b), left = x - BAYW / 2, y = shelfY(targets[b]), open = state.open[b], since = t - opens[b], hit = state.hit[b];
+  const { targets, bears: value, cages, stake } = tl.round, x = bayX(b), left = x - BAYW / 2, y = shelf[b], open = state.open[b], since = t - opens[b], hit = state.hit[b];
   if (!open) drawBear(b, t);
   box(left + 3, FLOOR + 4, BAYW - 6, 24, 4, hit ? '#ffd65a' : 'rgba(255,243,214,.94)', 1.5); text(review ? money(value[b] * stake / 10) : value[b] / 10 + 'x', x, FLOOR + 16.5, 13, INK, 0);
   if (cages.includes(b)) {
@@ -141,31 +149,31 @@ function drawBay(b, t) {
     ctx.fillStyle = '#e8742c'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke(); text(`${targets[b]}/${targets[b]}`, x, y + 8 + 6 * since / BOW, 12, CREAM, 3);
   } else if (!open) {
     const near = targets[b] - state.landed[b] <= 3 && state.landed[b] > 0 ? Math.sin(t / 30) * 0.8 : 0;
-    box(left + 1, y + near, BAYW - 2, 15, 3, '#a8733f', 2); if (f > 0) box(left + 3, y + 2 + near, (BAYW - 6) * f, 11, 2, f > 0.7 ? '#e8742c' : '#d09a4e'); text(`${state.landed[b]}/${targets[b]}`, x, y + 8 + near, 12, CREAM, 3);
+    box(left + 1, y + near, BAYW - 2, 15, 3, '#a8733f', 2); if (f > 0) box(left + 3, y + 2 + near, (BAYW - 6) * f, 11, 2, f > 0.7 ? '#e8742c' : '#d09a4e'); box(x - 18, y + 1.5 + near, 36, 12, 2, '#3a2413', 1); text(`${state.landed[b]}/${targets[b]}`, x, y + 8.2 + near, 11.5, CREAM, 0);
   } else {
     const fall = clamp((since - BOW) / (SPLIT - BOW));
     for (const side of [-1, 1]) { ctx.save(); ctx.translate(x + side * (BAYW / 2 - 1), y + 2); ctx.rotate(side * -1.25 * fall); box(side < 0 ? 0 : -BAYW * 0.38, 0, BAYW * 0.38, 12, 2, '#a8733f', 2); ctx.restore(); }
     for (let i = 0; i < 3 && since < 560; i++) { const v = (since - BOW) / 1000; ctx.save(); ctx.globalAlpha = 1 - since / 560; ctx.translate(x + [-1, 1, -0.6][i] * 90 * v, y - (30 + i * 25) * v + 420 * v * v); ctx.rotate(i + v * 12); box(-4, -1.5, 8, 3, 1, '#d09a4e'); ctx.restore(); }
   }
 }
-function pileTop(b) { const base = state.open[b] ? FLOOR : shelfY(tl.round.targets[b]); return base - Math.ceil(state.landed[b] / PER_ROW) * ROW - 18; }
+function pileTop(b) { const n = state.landed[b], rows = Math.floor(n / 7) * 2 + (n % 7 > 4 ? 2 : n % 7 ? 1 : 0); return (state.open[b] ? FLOOR : shelf[b]) - rows * ROW - 20; }
 const restTilt = c => (noise(c.id) - 0.5) * 0.9;
 function drawChick(c, t) {
   if (t < c.from) return;
-  const shelf = slot(c.bay, Math.max(0, c.n), shelfY(tl.round.targets[c.bay]));
+  const spot = slot(c.bay, Math.max(0, c.n), shelf[c.bay]);          // its place on the shelf, which may still be sinking
   if (t < c.to) {                                                  // an arc over the board, then down between the dividers
     const u = (t - c.from) / (c.to - c.from), over = 0.62, top = [bayX(c.bay) + (noise(c.id) - 0.5) * 20, TOP - 22], lift = 6 + noise(c.id * 5) * 34, kind = kindOf(c); let x, y;
-    if (u < over) { const v = u / over; x = mix(MOUTH[0], top[0], v); y = mix(MOUTH[1], top[1], v * v * v) - lift * 4 * v * (1 - v) * 0.6; } else { const v = (u - over) / (1 - over); x = mix(top[0], shelf[0], v); y = mix(top[1], shelf[1], v * (0.5 + 0.5 * v)); }
+    if (u < over) { const v = u / over; x = mix(MOUTH[0], top[0], v); y = mix(MOUTH[1], top[1], v * v * v) - lift * 4 * v * (1 - v) * 0.6; } else { const v = (u - over) / (1 - over); x = mix(top[0], spot[0], v); y = mix(top[1], spot[1], v * (0.5 + 0.5 * v)); }
     const feet = ease(clamp((u - 0.7) / 0.25)), spin = ((noise(c.id * 9) - 0.5) * 10 * u) % (2 * Math.PI);   // feet first for the last stretch
     hen(kind, x, y, HEN + 2, UPRIGHT[kind] + mix(spin, restTilt(c), feet)); return;
   }
-  const opened = opens[c.bay]; let [x, y] = shelf, tilt = restTilt(c);
+  const opened = opens[c.bay]; let [x, y] = spot, tilt = restTilt(c);
   if (opened != null && t >= opened) {                             // the pile falls along both sides of the gap and closes over it after the hit
     if (c.n === tl.round.targets[c.bay] - 1 && striking(c.bay, t)) { if (!inFront(c.bay, t)) drawStrike(c.bay, t); return; }
-    const low = slot(c.bay, c.n, FLOOR), s = t - opened, v = Math.max(0, t - Math.max(opened + BOW + (c.n % 4) * 12, c.to)) / 1000, side = c.n % 3 === 1 ? (c.n % 2 ? 1 : -1) : c.n % 3 - 1;
+    const low = slot(c.bay, c.n, FLOOR), s = t - opened, v = Math.max(0, t - Math.max(opened + BOW + (c.n % 4) * 12, c.to)) / 1000, side = low[0] < bayX(c.bay) ? -1 : 1;
     const closing = ease(clamp((s - contact(c.bay) - FRONT) / (SETTLED - FRONT)));
     if (s < BOW && c.to <= opened) y += 3 * Math.sin(s / BOW * Math.PI);
-    y = low[1] < shelf[1] ? mix(y, low[1], clamp(v * 5)) : Math.min(low[1], y + 1400 * v * v); x = mix(x, mix(bayX(c.bay) + side * 16, low[0], closing), clamp(v * 6)); if (y < low[1]) tilt += v * 5 * side;
+    y = low[1] < spot[1] ? mix(y, low[1], clamp(v * 5)) : Math.min(low[1], y + 1400 * v * v); x = mix(x, mix(bayX(c.bay) + side * 16, low[0], closing), clamp(v * 6)); if (y < low[1]) tilt += v * 5 * side;
   } else { const v = (t - c.to) / 160; if (v < 1) y -= Math.sin(v * Math.PI) * 4; }
   hen(kindOf(c), x, y, HEN, UPRIGHT[kindOf(c)] + tilt);
 }
@@ -193,7 +201,7 @@ function drawNeeds() {                                             // while the 
 }
 function drawRescue() {
   const p = tl.pauses.find(q => wall >= q.from && wall < q.from + q.dur); if (!p) return;
-  const v = (wall - p.from) / p.dur, dark = clamp(v / 0.12) * clamp((1 - v) / 0.12), from = [bayX(p.bay), shelfY(tl.round.targets[p.bay]) + 22], mid = [W / 2, 318];
+  const v = (wall - p.from) / p.dur, dark = clamp(v / 0.12) * clamp((1 - v) / 0.12), from = [bayX(p.bay), shelf[p.bay] + 22], mid = [W / 2, 318];
   ctx.fillStyle = `rgba(20,9,2,${0.72 * dark})`; ctx.fillRect(0, 0, W, 588);
   const up = ease(clamp((v - 0.04) / 0.26)), away = ease(clamp((v - 0.8) / 0.16)), x = mix(mix(from[0], mid[0], up), PERCH[0], away), y = mix(mix(from[1], mid[1], up), PERCH[1], away) - Math.sin(clamp(up) * Math.PI) * 30, size = mix(mix(18, 150, up), 34, away);
   const glow = up * (1 - away); if (glow > 0.05) { const g = ctx.createRadialGradient(x, y, 10, x, y, 130); g.addColorStop(0, `rgba(255,214,90,${0.55 * glow})`); g.addColorStop(1, 'rgba(255,214,90,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 588); }
@@ -207,7 +215,9 @@ function draw() {
   const g = ctx.createLinearGradient(0, FLOOR, 0, H); g.addColorStop(0, '#6b3d1c'); g.addColorStop(1, '#3a1e0c'); ctx.fillStyle = g; ctx.fillRect(0, FLOOR, W, H - FLOOR);
   const shift = reload && wall >= reload.t && wall < reload.t + 260 ? Math.sin((wall - reload.t) / 260 * Math.PI) * 3 : 0;
   ctx.save(); ctx.translate(0, shift);
-  ctx.fillStyle = 'rgba(28,15,7,.62)'; ctx.fillRect(X0, TOP, BAYW * 7, FLOOR - TOP);
+  shelf = tl.round.targets.map((_, b) => shelfAt(b, t));
+  const shade = ctx.createLinearGradient(0, 420, 0, FLOOR); shade.addColorStop(0, 'rgba(28,15,7,0)'); shade.addColorStop(0.6, 'rgba(28,15,7,.6)'); shade.addColorStop(1, 'rgba(28,15,7,.75)');   // open sky above, shade behind the bears
+  ctx.fillStyle = shade; ctx.fillRect(X0, 420, BAYW * 7, FLOOR - 420);
   for (let b = 0; b < R.BAYS; b++) drawBay(b, t);
   if (running) for (const c of tl.chicks) if (t >= c.to) drawChick(c, t);
   for (let b = 0; b < R.BAYS; b++) if (state.open[b]) drawBear(b, t);
@@ -248,4 +258,5 @@ const phase = () => {                                              // what the B
 };
 window.sevenBay = { seek, start, review, phase, sfx, play(cents, done) { stakeCents = cents; load(); ended = done; start(); }, rate: n => { rate = n; }, points: () => points, state: () => state, wall: () => wall, end: () => tl.end, timeline: () => tl,
   // for tests: where the striking bird's feet and the bear's crown are at a wall time
+  shelf: (b, at) => shelfAt(b, R.boardTime(tl, at)),
   strike: (b, at) => { const s = R.boardTime(tl, at) - opens[b], p = strikePose(b, s); return { since: s, x: p.x, y: p.y, size: p.size, feet: p.y + p.size * FEET, crown: crown(b, s), rest: slot(b, tl.round.targets[b] - 1, FLOOR) }; } };

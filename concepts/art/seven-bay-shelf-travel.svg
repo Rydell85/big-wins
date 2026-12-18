@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="476" viewBox="0 0 784 476" role="img" aria-labelledby="title description">
+  <title id="title">Bay 2 at three moments in the first wave</title>
+  <desc id="description">Count rises from 9 to 14 to 19. The replay shelf stays fixed. In the recording it sinks approximately 13 and 29 pixels relative to the first sample, after scaling to a bay 48 pixels wide.</desc>
+  <defs>
+    <circle id="bird" r="6.8" fill="#ffbf64" stroke="#483639" stroke-width="1.2"/>
+    <rect id="plank" x="-37" y="-3" width="74" height="8" rx="2" fill="#f3a570"/>
+  </defs>
+  <rect width="784" height="476" rx="16" fill="#142234"/>
+  <g font-family="system-ui, sans-serif" fill="#f3f6fa">
+    <text x="26" y="35" font-size="21" font-weight="700">Bay 2 · Watch the shelf under the pile</text>
+    <text x="26" y="61" fill="#b5c7d7" font-size="14">Each dot represents one chick. Labels show travel at a bay width of 48 px.</text>
+    <path d="M24 111H760M24 278H760" stroke="#405163"/>
+    <text x="26" y="96" font-size="14" fill="#b5c7d7">Time in recording</text>
+    <text x="294" y="96" text-anchor="middle" font-weight="650" font-size="16">0.00 s · 9/25</text>
+    <text x="462" y="96" text-anchor="middle" font-weight="650" font-size="16">0.55 s · 14/25</text>
+    <text x="630" y="96" text-anchor="middle" font-weight="650" font-size="16">4.95 s · 19/25</text>
+    <text x="26" y="189" font-size="18" font-weight="700">Replay 56703a8</text>
+    <text x="26" y="213" fill="#b5c7d7" font-size="14">Tall, regular rows</text>
+    <text x="26" y="234" fill="#b5c7d7" font-size="14">Fixed shelf</text>
+    <text x="26" y="352" font-size="18" font-weight="700" fill="#77dfc4">Recording</text>
+    <text x="26" y="376" fill="#b5c7d7" font-size="14">Denser pile</text>
+    <text x="26" y="397" fill="#b5c7d7" font-size="14">Shelf moves down</text>
+    <path d="M224 251H740" stroke="#91a7bb" stroke-dasharray="4 5" opacity=".8"/>
+    <g transform="translate(294 251)">
+      <path d="M-39 -130V14M39 -130V14" fill="none" stroke="#637587" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(0 0)">
+        <use href="#plank"/>
+        <use href="#bird" transform="translate(-21 -12) scale(1.28)"/>
+        <use href="#bird" transform="translate(2 -12) scale(1.28)"/>
+        <use href="#bird" transform="translate(25 -12) scale(1.28)"/>
+        <use href="#bird" transform="translate(-25 -30) scale(1.28)"/>
+        <use href="#bird" transform="translate(-2 -30) scale(1.28)"/>
+        <use href="#bird" transform="translate(21 -30) scale(1.28)"/>
+        <use href="#bird" transform="translate(-21 -48) scale(1.28)"/>
+        <use href="#bird" transform="translate(2 -48) scale(1.28)"/>
+        <use href="#bird" transform="translate(25 -48) scale(1.28)"/>
+      </g>
+    </g>
+    <g transform="translate(462 251)">
+      <path d="M-39 -130V14M39 -130V14" fill="none" stroke="#637587" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(0 0)">
+        <use href="#plank"/>
+        <use href="#bird" transform="translate(-21 -12) scale(1.28)"/>
+        <use href="#bird" transform="translate(2 -12) scale(1.28)"/>
+        <use href="#bird" transform="translate(25 -12) scale(1.28)"/>
+        <use href="#bird" transform="translate(-25 -30) scale(1.28)"/>
+        <use href="#bird" transform="translate(-2 -30) scale(1.28)"/>
+        <use href="#bird" transform="translate(21 -30) scale(1.28)"/>
+        <use href="#bird" transform="translate(-21 -48) scale(1.28)"/>
+        <use href="#bird" transform="translate(2 -48) scale(1.28)"/>
+        <use href="#bird" transform="translate(25 -48) scale(1.28)"/>
+        <use href="#bird" transform="translate(-25 -66) scale(1.28)"/>
+        <use href="#bird" transform="translate(-2 -66) scale(1.28)"/>
+        <use href="#bird" transform="translate(21 -66) scale(1.28)"/>
+        <use href="#bird" transform="translate(-21 -84) scale(1.28)"/>
+        <use href="#bird" transform="translate(2 -84) scale(1.28)"/>
+      </g>
+    </g>
+    <g transform="translate(630 251)">
+      <path d="M-39 -130V14M39 -130V14" fill="none" stroke="#637587" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(0 0)">
+        <use href="#plank"/>
+        <use href="#bird" transform="translate(-21 -12) scale(1.28)"/>
+        <use href="#bird" transform="translate(2 -12) scale(1.28)"/>
+        <use href="#bird" transform="translate(25 -12) scale(1.28)"/>
+        <use href="#bird" transform="translate(-25 -30) scale(1.28)"/>
+        <use href="#bird" transform="translate(-2 -30) scale(1.28)"/>
+        <use href="#bird" transform="translate(21 -30) scale(1.28)"/>
+        <use href="#bird" transform="translate(-21 -48) scale(1.28)"/>
+        <use href="#bird" transform="translate(2 -48) scale(1.28)"/>
+        <use href="#bird" transform="translate(25 -48) scale(1.28)"/>
+        <use href="#bird" transform="translate(-25 -66) scale(1.28)"/>
+        <use href="#bird" transform="translate(-2 -66) scale(1.28)"/>
+        <use href="#bird" transform="translate(21 -66) scale(1.28)"/>
+        <use href="#bird" transform="translate(-21 -84) scale(1.28)"/>
+        <use href="#bird" transform="translate(2 -84) scale(1.28)"/>
+        <use href="#bird" transform="translate(25 -84) scale(1.28)"/>
+        <use href="#bird" transform="translate(-25 -102) scale(1.28)"/>
+        <use href="#bird" transform="translate(-2 -102) scale(1.28)"/>
+        <use href="#bird" transform="translate(21 -102) scale(1.28)"/>
+        <use href="#bird" transform="translate(-21 -120) scale(1.28)"/>
+      </g>
+    </g>
+    <path d="M224 370H740" stroke="#77dfc4" stroke-dasharray="4 5" opacity=".8"/>
+    <g transform="translate(294 370)">
+      <path d="M-39 -83V63M39 -83V63" fill="none" stroke="#637587" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(0 0)">
+        <use href="#plank"/>
+        <use href="#bird" transform="translate(-25 -10) scale(1)"/>
+        <use href="#bird" transform="translate(-8 -10) scale(1)"/>
+        <use href="#bird" transform="translate(10 -10) scale(1)"/>
+        <use href="#bird" transform="translate(26 -10) scale(1)"/>
+        <use href="#bird" transform="translate(-18 -23) scale(1)"/>
+        <use href="#bird" transform="translate(-1 -23) scale(1)"/>
+        <use href="#bird" transform="translate(17 -23) scale(1)"/>
+        <use href="#bird" transform="translate(-27 -35) scale(1)"/>
+        <use href="#bird" transform="translate(5 -36) scale(1)"/>
+      </g>
+    </g>
+    <g transform="translate(462 370)">
+      <path d="M-39 -83V63M39 -83V63" fill="none" stroke="#637587" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(0 21)">
+        <use href="#plank"/>
+        <use href="#bird" transform="translate(-25 -10) scale(1)"/>
+        <use href="#bird" transform="translate(-8 -10) scale(1)"/>
+        <use href="#bird" transform="translate(10 -10) scale(1)"/>
+        <use href="#bird" transform="translate(26 -10) scale(1)"/>
+        <use href="#bird" transform="translate(-18 -23) scale(1)"/>
+        <use href="#bird" transform="translate(-1 -23) scale(1)"/>
+        <use href="#bird" transform="translate(17 -23) scale(1)"/>
+        <use href="#bird" transform="translate(-27 -35) scale(1)"/>
+        <use href="#bird" transform="translate(5 -36) scale(1)"/>
+        <use href="#bird" transform="translate(-11 -36) scale(1)"/>
+        <use href="#bird" transform="translate(26 -35) scale(1)"/>
+        <use href="#bird" transform="translate(-19 -48) scale(1)"/>
+        <use href="#bird" transform="translate(13 -49) scale(1)"/>
+        <use href="#bird" transform="translate(0 -50) scale(1)"/>
+      </g>
+      <path d="M49 1V21m-4 -5l4 5 4 -5" fill="none" stroke="#77dfc4" stroke-width="2"/>
+      <text x="58" y="16" fill="#77dfc4" font-size="13" font-weight="650">≈13 px</text>
+    </g>
+    <g transform="translate(630 370)">
+      <path d="M-39 -83V63M39 -83V63" fill="none" stroke="#637587" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(0 46)">
+        <use href="#plank"/>
+        <use href="#bird" transform="translate(-25 -10) scale(1)"/>
+        <use href="#bird" transform="translate(-8 -10) scale(1)"/>
+        <use href="#bird" transform="translate(10 -10) scale(1)"/>
+        <use href="#bird" transform="translate(26 -10) scale(1)"/>
+        <use href="#bird" transform="translate(-18 -23) scale(1)"/>
+        <use href="#bird" transform="translate(-1 -23) scale(1)"/>
+        <use href="#bird" transform="translate(17 -23) scale(1)"/>
+        <use href="#bird" transform="translate(-27 -35) scale(1)"/>
+        <use href="#bird" transform="translate(5 -36) scale(1)"/>
+        <use href="#bird" transform="translate(-11 -36) scale(1)"/>
+        <use href="#bird" transform="translate(26 -35) scale(1)"/>
+        <use href="#bird" transform="translate(-19 -48) scale(1)"/>
+        <use href="#bird" transform="translate(13 -49) scale(1)"/>
+        <use href="#bird" transform="translate(0 -50) scale(1)"/>
+        <use href="#bird" transform="translate(-27 -61) scale(1)"/>
+        <use href="#bird" transform="translate(27 -61) scale(1)"/>
+        <use href="#bird" transform="translate(-9 -62) scale(1)"/>
+        <use href="#bird" transform="translate(8 -62) scale(1)"/>
+        <use href="#bird" transform="translate(-16 -75) scale(1)"/>
+      </g>
+      <path d="M49 1V46m-4 -5l4 5 4 -5" fill="none" stroke="#77dfc4" stroke-width="2"/>
+      <text x="58" y="28" fill="#77dfc4" font-size="13" font-weight="650">≈29 px</text>
+    </g>
+    <text x="26" y="459" fill="#b5c7d7" font-size="13">Dashed line = shelf at 9/25. Dot positions are schematic. Compare shelf movement within each row.</text>
+  </g>
+</svg>

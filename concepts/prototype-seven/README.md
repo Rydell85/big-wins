@@ -6,6 +6,10 @@ It opens in the player view. The review tools are under Menu, or at `?view=revie
 
 It plays one fixed example so the round can be judged before any math is written. There is no draw, and the prizes shown have no RTP.
 
+## Compare the picture with the reference
+
+See the [visual direction and timing guide](../flock-drop-round-flow.md#visual-direction-from-the-recording) for the shelf travel diagram and eight comparison frames. In Recorded +23 the first frame of the recording is 1.30 s from the tap. Compare the +17 example separately for the second opening and bounce.
+
 ## The betting row
 
 Chosen by the owner on 18 December 2026 from the proposal in the brief. Play money; every bet plays the same +17 example and returns 3.2x, so the balance says nothing about the game.
@@ -21,6 +25,12 @@ Chosen by the owner on 18 December 2026 from the proposal in the brief. Play mon
 - **Recorded +23** follows the recording and stops where the recording stops, during the reload. Nothing is settled.
 - **Test +17** plays the same first 100 chicks with a reserve of 17, then the second wave and the settlement. Bay 2 goes from 14/25 at the rescue to 19/25 before the reload, and its sixth new chick opens it.
 - The arrows step through the checkpoints. **Slow** plays at a quarter of the speed. `?round=test17` opens the test in the review view.
+
+## The shelves
+
+A shelf sinks as chicks land on it, stays still while the board is held, and breaks where it has got to. Bay 2 follows the three heights measured in the visual direction: 428, 441 and 457 at 9, 14 and 19 chicks. The other bays use the same weight per chick, which is our choice. The piles are rows of four and three. The "more" labels stay for the reload, because they answer the question the brief asks of a pile.
+
+Not built from the visual direction, because they need new pictures: the painted cannon below the stall, and a drawn spread-wing pose.
 
 ## The hit
 
