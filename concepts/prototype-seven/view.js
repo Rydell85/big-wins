@@ -215,11 +215,8 @@ function draw() {
   if (running) { for (const c of tl.chicks) if (t < c.to) drawChick(c, t); for (let b = 0; b < R.BAYS; b++) if (striking(b, t) && inFront(b, t)) drawStrike(b, t); drawNeeds(); }
   ctx.restore();
   drawCannon(t);
-  if (review) drawMeter();
-  if (running) {
-    drawTravel(t);
-    drawRescue();
-  }
+  if (review) drawMeter();                                         // the meter waits for the decision on free spins
+  if (running) { drawTravel(t); drawRescue(); }
 }
 
 // ---------- interface ----------
