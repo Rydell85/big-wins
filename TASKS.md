@@ -11,6 +11,7 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Try the prototype on a real low-end Android phone held upright and note what is hard to read.
 - [ ] Redraw the thumbnail background as the village market; the houses currently look European.
 - [ ] Tidy the end bear prize across the five RTP options, so it forms a sensible series. Needs finer prize steps; keep payouts in whole cents.
+- [ ] Document the seven-bay round, rescue timing, same-board reinforcements and proposed mobile betting controls for the gameplay prototype. [Codex]
 
 ## Waiting on the owner
 
