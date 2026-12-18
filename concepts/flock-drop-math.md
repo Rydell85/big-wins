@@ -2,7 +2,7 @@
 
 18 December 2026. Five crates, a lid stage and a bear stage each. Earlier boards are kept in `flock-drop-math/older/`.
 
-All figures are exact (binomial formulas and an exact payout distribution) unless marked simulated. Code and output are in `flock-drop-math/v7/`. The prototype's own JavaScript was run for 2,000,000 rounds per RTP option and agrees. An independent reviewer recomputed an earlier 100-hen version with its own script and it matched. This 150-hen table uses the same engine and has not been independently recomputed.
+The figures below are rounded. The original engine and output are in `flock-drop-math/v7/`. Run `node concepts/tests/verify-150.js` from the repository root for an independent calculation. It counts all `16^150` equally likely flip sequences with integer weights, grouped into 184 reachable combinations of crate stages. It checks the award totals against binomial tails and uses no prototype or engine code.
 
 ## Model
 
@@ -12,13 +12,13 @@ Each crate has two stages. Enough hits crack the lid, which pays the lid prize. 
 
 | Crate | Average hits | Lid cracks at | How often | Lid pays | Bear out at | How often | Bear pays |
 |---|---|---|---|---|---|---|---|
-| Centre (1) | 56.3 | 22 hits | every round | nothing | 59 hits | 35% of rounds | 1.6x |
+| Centre (1) | 56.3 | 22 hits | almost every round | nothing | 59 hits | 35% of rounds | 1.6x |
 | Middle (2) | 37.5 | 39 hits | 42% each | 0.2x | 50 hits | 1 round in 37 | 3.0x |
 | End (2) | 9.4 | 19 hits | 1 round in 185 | 23x | 24 hits | 1 round in 23,294 | 850x |
 
 "1 round in" figures count either of the two crates. Prizes are for the 97% option.
 
-The centre lid is set low on purpose. It cracks in every round, typically in the fourth volley, and pays nothing. Its job is to bring the centre bear out mid-round, so the rest of the round is the fight to knock it out.
+The centre lid typically cracks in the fourth volley and pays nothing. It stays shut when fewer than 22 hens hit the centre, about once in 6.19 billion rounds.
 
 **Why the numbers moved from the 100-hen version.** With more hens, each crate's count sits closer to its average, so every threshold was set again to keep the events about as frequent as before. The game is not looser or tighter for having 150 hens; the RTP is the same.
 
@@ -26,7 +26,7 @@ The centre lid is set low on purpose. It cracks in every round, typically in the
 
 The crates and thresholds are fixed, and so are the centre bear (1.6x), the middle lid (0.2x) and the middle bear (3.0x). Only the two end prizes change.
 
-| Option | End lid | End bear | Top prize | Exact RTP |
+| Option | End lid | End bear | One complete end crate | Exact RTP |
 |---|---|---|---|---|
 | 98% | 24x | 960x | 984x | 98.019% |
 | 97% | 23x | 850x | 873x | 97.007% |
@@ -48,27 +48,33 @@ Each is within 0.02 points of target. The end lid steps down with the option; th
 | A win of 3x or more | 1 round in 31 |
 | A win of 10x or more | 1 round in 185 |
 | A win of 100x or more | 1 round in 23,294 |
-| Standard deviation per round | 6.0x (1.8x without the top prize) |
-| Longest run of rounds below the bet, in 1,000 | typically 13, 18 or fewer in 95% of cases (simulated) |
-| Longest run of rounds paying nothing, in 1,000 | typically 2 (simulated) |
-| Highest reachable total | about 1,752x (every lid and bear; never in practice) |
+| Standard deviation per round | 6.0x (1.8x excluding rounds with an end bear knockout) |
+| Longest run of rounds below the bet, in 1,000 | median 13, 95th percentile 18 |
+| Longest run of rounds paying nothing, in 1,000 | median 2 |
+| Highest reachable total | 1,752.4x from both ends and both middle crates |
 
-The common payouts: nothing in 9.0% of rounds, 0.2x in 41.1%, 0.4x in 11.8%, 1.6x in 19.2%, 1.8x in 15.4%, 3.2x or a little more in 2.7%, about 23x in 0.54%.
+The longest-run figures use a recurrence for the probability of avoiding a run of a given length in 1,000 independent rounds, evaluated in floating point.
+
+The common payouts are zero in 9.0% of rounds, 0.2x in 41.1%, 0.4x in 11.8%, 1.6x in 19.2% and 1.8x in 15.4%. Totals from 3x up to but excluding 10x account for 2.72%, and from 10x up to but excluding 100x for 0.54%.
+
+One end lid and its bear pay 873x together. At least one end bear falls about once in 23,294 rounds. Other crates can pay in the same round, so a total of exactly 873x occurs about once in 36,984 rounds.
+
+A hit allocation of `24, 50, 2, 50, 24` pays 2 × 873x + 2 × 3.2x = 1,752.4x. All five bears would need 207 hens. The independent count checks the maximum over every reachable combination.
 
 Where the RTP comes from: 56.0 points from the centre bear, 16.8 from the middle lids, 8.2 from the middle bears, 12.4 from the end lids and 3.6 from the end bears. Bears pay 68 of the 97 points and lids 29.
 
 ## When things happen in a round
 
-Simulated, 1,000,000 rounds, hens in firing order.
+These probabilities count all rounds in firing order. For each threshold, subtract the chance of reaching it by the previous volley from the chance of reaching it by this volley. Screen times are approximate.
 
 | Event | Typical volley (of 10) | Time on screen |
 |---|---|---|
-| Centre lid cracks | 4th (52%), 5th (35%), 3rd (8%) | about 2.6 seconds |
-| Centre bear knocked out, when it is | 10th (27% of rounds), 9th (8%) | about 4.1 seconds |
+| Centre lid cracks | 4th (52.23%), 5th (34.41%), 3rd (7.86%) | about 2.6 seconds |
+| Centre bear knocked out | 10th (26.83% of rounds), 9th (7.57%) | about 4.1 seconds |
 
 ## A session of 100 bets at 0.10 USD
 
-Simulated from the exact payout distribution, 400,000 sessions. 10.00 USD staked.
+The original simulation used 400,000 sessions. The independent check raises the single-round payout polynomial to the 100th power, counting each balance in cents. It confirms the 5th, 50th and 95th percentiles below for a starting balance of 10.00 USD and 10.00 USD staked.
 
 | Outcome | Balance after 100 bets |
 |---|---|
@@ -81,6 +87,6 @@ Simulated from the exact payout distribution, 400,000 sessions. 10.00 USD staked
 ## Things to know
 
 - **Stakes:** every prize is an even number of tenths of the bet, so stakes in multiples of 5 minor units give whole prizes in any currency. The minimum and default bet is 0.10 USD. The maximum bet is the operator's to set; the prototype offers up to 5.00.
-- **Operator payout caps:** the top prize is 873x. With a 25,000 USD cap it is cut at any bet above about 28 USD, and the real RTP at those bets falls by up to 3.6 points. An operator should set the maximum bet from its cap or publish the lower figure.
-- **Short runs swing:** the top prize lands so rarely that the measured RTP of even a million rounds moves by about half a point either way.
+- If a payout cap applies to the whole round, a 25,000 USD cap first affects the 1,752.4x maximum at a 14.30 USD stake in 0.05 USD steps. A single 873x award first exceeds it at 28.65 USD. None of the prototype stakes reaches the cap. The RTP reduction depends on the stake and can exceed 3.6 points. For example, at a hypothetical 1,000 USD stake the capped RTP is 93.3562%, down 3.6504 points.
+- At the 97% option the standard error of measured RTP over a million independent rounds is about 0.60 percentage points.
 - **Exploits:** none from timing, because the result is drawn when the bet is placed.
