@@ -6,7 +6,7 @@
 }
 #p-bonus.active { background:#bcf75e; }
 #bonus {
-  --accent:#ff8c18; --lime:#bbf55b; --paper:#fffaf0; --dark:#1e191c;
+  --accent:#ff4f9a; --lime:#baff45; --paper:#f6f5ff; --dark:#17182f;
   --pad:clamp(12px,2.4vw,36px);
   position:fixed; inset:0; margin:0; padding:0; border:0;
   width:100%; height:100%; max-width:none; max-height:none;
@@ -14,7 +14,7 @@
   font-variant-numeric:tabular-nums; overscroll-behavior:contain;
 }
 #bonus::backdrop { background:rgba(30,18,14,.32); backdrop-filter:blur(16px); }
-#bonus[data-kind=bonuses] { --accent:#ffbf26; }
+#bonus[data-kind=bonuses] { --accent:#ffd83d; }
 #bonus [hidden] { display:none; }
 #bonus :is(button,select) { font:inherit; font-weight:900; text-transform:uppercase; touch-action:manipulation; }
 #bonus button { height:auto; min-height:44px; border:none; color:inherit; background:none; padding:0; }
@@ -62,7 +62,7 @@
 
 /* Compose the vignettes from the same four-cell sprite sheets used on the board. */
 #bonus .picture { display:block; position:relative; width:min(92%,180px); aspect-ratio:1.72; container-type:inline-size; pointer-events:none; }
-#bonus .picture i { position:absolute; display:block; filter:drop-shadow(0 3px 2px #32180e66); }
+#bonus .picture i { position:absolute; display:block; filter:drop-shadow(0 3px 2px #11133c66); }
 #bonus .bird, #bonus .rival { width:48%; aspect-ratio:1; background:url(../prototype/hens.png) 100% 0/400% 100% no-repeat; }
 #bonus .picture strong {
   position:absolute; color:#fff9cb; font-size:20px; font-size:21cqi; line-height:1; font-weight:1000;
@@ -74,14 +74,14 @@
 #bonus .front { bottom:-8%; left:26%; }
 #bonus .chick strong { bottom:0; right:0; color:var(--lime); transform:rotate(-7deg); }
 #bonus .head .track {
-  left:9%; right:2%; height:34%; bottom:17%; background:linear-gradient(to right,#b5fa64 56.25%,#55352e 56.25%);
-  border:3px solid #321907; border-radius:20px; box-shadow:inset 0 3px #ffffff4d;
+  left:9%; right:2%; height:34%; bottom:17%; background:linear-gradient(to right,#b5fa64 56.25%,#6156b8 56.25%);
+  border:3px solid #17182f; border-radius:20px; box-shadow:inset 0 3px #ffffff4d;
 }
 #bonus .head .bird { left:0; bottom:8%; }
 #bonus .head strong { right:14%; top:5%; color:var(--lime); transform:rotate(-5deg); }
 #bonus .attack .rival { right:0; bottom:0; width:54%; background-image:url(../prototype/bears.png); background-position:0 0; }
 #bonus .attack .bird { left:0; bottom:6%; transform:rotate(12deg); }
-#bonus .attack strong { left:35%; top:32%; transform:rotate(-10deg); color:#ffcd49; }
+#bonus .attack strong { left:35%; top:32%; transform:rotate(-10deg); color:#ffd83d; }
 
 #bonus footer { padding-block:18px max(20px,env(safe-area-inset-bottom)); background:#221d1ce8; border-top:2px solid #ffffff38; }
 #bonus .explain { display:flex; align-items:center; gap:18px; min-height:98px; }

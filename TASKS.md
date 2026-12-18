@@ -17,6 +17,8 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Compare the seven-bay replay with the recording, verify the rescue and award cues, and document the visual targets. [Codex]
 - [ ] Prototype and document a Buy Bonus selector with two boosts and a direct bonus in the seven-bay replay. [Codex]
 
+- [ ] Replace the seven-bay prototype’s brown palette with bright casino colors. [Codex]
+
 ## Waiting on the owner
 
 - [ ] Confirm that the middle and end lids pay as well as the bears. The end lid alone (23x) currently triggers the BIG WIN.
