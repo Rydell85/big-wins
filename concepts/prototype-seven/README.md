@@ -30,6 +30,8 @@ Chosen by the owner on 18 December 2026 from the proposal in the brief. Play mon
 
 A shelf sinks as chicks land on it, stays still while the board is held, and breaks where it has got to. Bay 2 follows the three heights measured in the visual direction: 428, 441 and 457 at 9, 14 and 19 chicks. The other bays use the same weight per chick, which is our choice. The piles are rows of four and three. The "more" labels stay for the reload, because they answer the question the brief asks of a pile.
 
+![Before and after at 1.30, 1.85 and 6.25 s, on both phone sizes.](../art/seven-bay-shelf-before-after.jpg)
+
 Not built from the visual direction, because they need new pictures: the painted cannon below the stall, and a drawn spread-wing pose.
 
 ## The hit
