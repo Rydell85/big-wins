@@ -11,7 +11,7 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Try the prototype on a real low-end Android phone held upright and note what is hard to read.
 - [ ] Redraw the thumbnail background as the village market; the houses currently look European.
 - [ ] Tidy the end bear prize across the five RTP options, so it forms a sensible series. Needs finer prize steps; keep payouts in whole cents.
-- [ ] Document the seven-bay round, rescue timing and same-board reinforcements for the gameplay prototype. [Codex]
+- [ ] Document the seven-bay round, rescue timing, same-board reinforcements and proposed mobile betting controls for the gameplay prototype. [Codex]
 - [ ] Build the deterministic seven-bay replay from `concepts/flock-drop-round-flow.md`: the recorded round and the +17 test. [Claude]
 
 ## Waiting on the owner
@@ -19,6 +19,7 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Confirm that the middle and end lids pay as well as the bears. The end lid alone (23x) currently triggers the BIG WIN.
 - [ ] Confirm the target market (Kenya, men 18 to 30, is a placeholder).
 - [ ] Run the player test: do people understand lids, bears and the two amounts without reading rules?
+- [ ] Choose the betting controls: the Stake / Bet with price / Autoplay row proposed in `concepts/flock-drop-round-flow.md`, or the minus and plus buttons of the five-crate prototype.
 
 ## Done
 

@@ -19,6 +19,15 @@ let failed = 0; const is = (name, got, want) => { const ok = JSON.stringify(got)
       const played = await read(); is(`${round}: bet is on again at the end`, await p.$eval('#bet', e => e.disabled), false);
       const points = await p.evaluate(() => sevenBay.points());
       for (let i = 0; i < points.length; i++) { await p.evaluate(t => new Promise(r => { sevenBay.seek(t); requestAnimationFrame(() => requestAnimationFrame(r)); }), points[i].t); await p.screenshot({ path: path.join(OUT, `seven-${round}-${i + 1}-${points[i].name.toLowerCase().replace(/ /g, '-')}.png`) }); }
+      const strike = (bay, ...times) => p.evaluate(([b, ts]) => ts.map(t => sevenBay.strike(b, t)), [bay, times]), near = (a, b, d) => Math.abs(a - b) <= d;
+      const [hold, resume, hit4] = await strike(3, 1850, 4100, 4430);
+      is(`${round}: bay 4 holds the same pose through the rescue`, [hold.x, hold.y, hold.size], [resume.x, resume.y, resume.size]); is(`${round}: bay 4 feet are on the bear at the award`, near(hit4.feet, hit4.crown, 1), true);
+      if (round === 'test17') {
+        const [open, hit, apex, rest] = await strike(1, 7870, 8350, 8550, 8900), award = await p.evaluate(() => sevenBay.timeline().events.filter(e => e.type === 'award')[1].t);
+        is('bay 2 breaks at 7.87 s and pays at 8.35 s', [near(open.since, 0, 15), near(award, 8350, 15)], [true, true]);
+        is('bay 2: the bird that broke the shelf has its feet on the bear', near(hit.feet, hit.crown, 1), true);
+        is('bay 2: it bounces 20 to 24 pixels', hit.y - apex.y >= 20 && hit.y - apex.y <= 24, true); is('bay 2: it ends in its own place in the pile', [near(rest.x, rest.rest[0], 0.1), near(rest.y, rest.rest[1], 0.1), rest.size], [true, true, 17]);
+      }
       is(`${round}: seeking to the end shows the same as playing`, await read(), played); is(`${round}: no page errors`, errors, []); await p.close(); return played;
     };
     const [rec, test] = await Promise.all([run('recorded'), run('test17')]), syn = ref.syntheticTest;
