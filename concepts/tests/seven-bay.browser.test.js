@@ -5,6 +5,44 @@
 const path = require('path'), fs = require('fs'), { chromium } = require('playwright'), ref = require('./round-flow-reference.json');
 const PAGE = 'file://' + path.resolve(__dirname, '../prototype-seven/index.html').replace(/\\/g, '/'), OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 let failed = 0; const is = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) failed++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ` got ${JSON.stringify(got)} want ${JSON.stringify(want)}`}`); };
+// A pause and a payout can both occur in state while nothing reaches the canvas.
+// Inspect actual drawing commands during a paused frame in the two review replays and player mode.
+async function visibleCues() {
+  const ctx = document.getElementById('c').getContext('2d');
+  const fillText = ctx.fillText, ellipse = ctx.ellipse;
+  const labels = [];
+  let coins = 0;
+  ctx.fillText = function (label, ...args) {
+    if (this.globalAlpha > 0) labels.push(String(label));
+    return fillText.call(this, label, ...args);
+  };
+  ctx.ellipse = function (...args) {
+    if (this.fillStyle === '#ffc83a' && this.globalAlpha > 0) coins++;
+    return ellipse.apply(this, args);
+  };
+  const frame = async ms => {
+    labels.length = 0;
+    coins = 0;
+    sevenBay.seek(ms);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  };
+  try {
+    const events = sevenBay.timeline().events;
+    const rescue = events.find(e => e.type === 'rescue');
+    const award = events.find(e => e.type === 'award' && e.kind === 'bear');
+    await frame(rescue.t + rescue.dur / 2);
+    const rescueShown = labels.includes('+' + rescue.extra);
+    await frame(award.t + 25);
+    const amountShown = labels.includes('+' + (award.cents / 100).toFixed(2));
+    await frame(award.t + 600);
+    return { rescueShown, amountShown, coinsShown: coins > 0 };
+  } finally {
+    ctx.fillText = fillText;
+    ctx.ellipse = ellipse;
+  }
+}
+
+const expectedCues = { rescueShown: true, amountShown: true, coinsShown: true };
 (async () => {
   const b = await chromium.launch({ channel: process.env.CHANNEL, args: ['--mute-audio'] });
   try {
@@ -28,8 +66,15 @@ let failed = 0; const is = (name, got, want) => { const ok = JSON.stringify(got)
         is('bay 2: the bird that broke the shelf has its feet on the bear', near(hit.feet, hit.crown, 1), true);
         is('bay 2: it bounces 20 to 24 pixels', hit.y - apex.y >= 20 && hit.y - apex.y <= 24, true); is('bay 2: it ends in its own place in the pile', [near(rest.x, rest.rest[0], 0.1), near(rest.y, rest.rest[1], 0.1), rest.size], [true, true, 17]);
       }
-      is(`${round}: seeking to the end shows the same as playing`, await read(), played); is(`${round}: no page errors`, errors, []); await p.close(); return played;
+      is(`${round}: seeking to the end shows the same as playing`, await read(), played);
+      is(`${round}: rescue, award and coins drawn`, await p.evaluate(visibleCues), expectedCues);
+      is(`${round}: no page errors`, errors, []); await p.close(); return played;
     };
+    const player = await b.newPage({ viewport: { width: 368, height: 656 } });
+    await player.goto(PAGE, { waitUntil: 'load' });
+    await player.click('#p-bet');
+    is('player: rescue, award and coins drawn', await player.evaluate(visibleCues), expectedCues);
+    await player.close();
     const [rec, test] = await Promise.all([run('recorded'), run('test17')]), syn = ref.syntheticTest;
     is('recorded: ends during the reload, not settled', rec, { landed: syn.initialLanded, meter: 23, won: 20, debits: 1, settlements: 0, balance: '19.00', shown: '0.20' });
     is('+17: final board and money', test, { landed: syn.expectedLanded, meter: 49, won: 320, debits: 1, settlements: 1, balance: '22.20', shown: '3.20' });

@@ -214,7 +214,12 @@ function draw() {
   ctx.fillStyle = '#8a5a2c'; ctx.strokeStyle = INK; ctx.lineWidth = 1.2; for (let b = 0; b <= R.BAYS; b++) { ctx.beginPath(); ctx.roundRect(X0 + b * BAYW - 2, TOP, 4, FLOOR - TOP + 2, 2); ctx.fill(); ctx.stroke(); }
   if (running) { for (const c of tl.chicks) if (t < c.to) drawChick(c, t); for (let b = 0; b < R.BAYS; b++) if (striking(b, t) && inFront(b, t)) drawStrike(b, t); drawNeeds(); }
   ctx.restore();
-  drawCannon(t); if (review) drawMeter();                           // the meter waits for the decision on free spins if (running) { drawTravel(t); drawRescue(); }
+  drawCannon(t);
+  if (review) drawMeter();
+  if (running) {
+    drawTravel(t);
+    drawRescue();
+  }
 }
 
 // ---------- interface ----------
