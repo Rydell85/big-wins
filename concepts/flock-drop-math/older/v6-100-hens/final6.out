@@ -1,0 +1,30 @@
+98% centrebear 1.6 midbear+3.2 endlid 16 endbear+1400: RTP 97.971% SD 7.33 | nothing 7.60% under 54.8% equal 0.0% over 37.6% | >=2x 1 in 23 >=5x 1 in 117 >=10x 1 in 133 >=20x 1 in 31,956 >=100x 1 in 39,124 max 2835.6
+97% centrebear 1.6 midbear+2.8 endlid 17 endbear+1250: RTP 97.027% SD 6.61 | nothing 7.60% under 54.8% equal 0.0% over 37.6% | >=2x 1 in 23 >=5x 1 in 133 >=10x 1 in 133 >=20x 1 in 13,257 >=100x 1 in 39,124 max 2537.2
+96% centrebear 1.6 midbear+2.6 endlid 17 endbear+1100: RTP 95.986% SD 5.88 | nothing 7.60% under 54.8% equal 0.0% over 37.6% | >=2x 1 in 23 >=5x 1 in 133 >=10x 1 in 133 >=20x 1 in 31,221 >=100x 1 in 39,124 max 2237.0
+94% centrebear 1.6 midbear+2.8 endlid 13 endbear+1250: RTP 94.012% SD 6.52 | nothing 7.60% under 54.8% equal 0.0% over 37.6% | >=2x 1 in 23 >=5x 1 in 133 >=10x 1 in 133 >=20x 1 in 31,964 >=100x 1 in 39,124 max 2529.2
+92% centrebear 1.6 midbear+3.0 endlid 10 endbear+1100: RTP 92.025% SD 5.73 | nothing 7.60% under 54.8% equal 0.0% over 37.6% | >=2x 1 in 23 >=5x 1 in 133 >=10x 1 in 133 >=20x 1 in 31,964 >=100x 1 in 39,124 max 2223.4
+
+DETAIL 97% (1.6, 2.8, 17, 1250)
+  0.0x: 7.60%
+  0.2x: 41.04%
+  0.4x: 13.79%
+  1.6x: 17.27%
+  1.8x: 15.94%
+  3.0x: 2.75%
+  3.2x: 0.44%
+  payout 0..0.05: 7.599%  1 in 13.2
+  payout 0.2..0.95: 54.833%  1 in 1.8
+  payout 1.0..1.05: 0.000%  1 in inf
+  payout 1.2..2.95: 33.534%  1 in 3.0
+  payout 3..9.9: 3.280%  1 in 30.5
+  payout 10..99: 0.751%  1 in 133.2
+  payout 100..1000000000.0: 0.003%  1 in 39,123.7
+  median 0.4
+  each: centre bear 33.725%, mid lid 44.653%, mid bear 1.6427%, end lid 0.3768%, end bear 0.00128%
+  RTP points: centre bear 53.96, mid lids 17.86, mid bears 9.20, end lids 12.81, end bears 3.19
+  either side: mid lid 1 in 1.34, mid bear 1 in 30.4, end lid 1 in 132.8, end bear 1 in 39,124
+  100-bet sessions seeing: mid bear 96.5%, end lid 53.0%, end bear 0.26%
+  SD 6.609058749783155 without top 1.6433675797793907
+  100 bets at 0.10: 5/25/50/75/95 [ 7.12  8.16  9.16 10.36 12.46] ahead 31.6%
+  rounds below the bet: share 0.6243, longest run in 1000: median 13, 95% 18
+  rounds paying nothing: share 0.0760, longest run in 1000: median 2, 95% 3

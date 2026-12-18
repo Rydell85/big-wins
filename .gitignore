@@ -2,3 +2,5 @@
 __pycache__/
 # config.js IS committed: GitHub Pages serves it. It holds only the project URL
 # and the publishable key, which is public by design. Never put a secret key in it.
+concepts/tests/out/
+node_modules/

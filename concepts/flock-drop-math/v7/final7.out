@@ -1,0 +1,25 @@
+centre lid at 22 cracks in 100.0000000%
+each: centre bear 35.00%, mid lid 41.93%, mid bear 1.362%, end lid 0.2699%, end bear 0.00215%
+either side: mid lid 1 in 1.40, mid bear 1 in 36.7, end lid 1 in 185.4, end bear 1 in 23,294
+98% end lid 24 end bear 960 (top 984x): RTP 98.019% SD 6.72 | nothing 9.03% under 52.9% equal 0.0% over 38.1% | >=2x 1 in 29 >=5x 1 in 185 >=10x 1 in 185 >=20x 1 in 185 >=100x 1 in 23,294 max 1974.4
+97% end lid 23 end bear 850 (top 873x): RTP 97.007% SD 6.00 | nothing 9.03% under 52.9% equal 0.0% over 38.1% | >=2x 1 in 29 >=5x 1 in 185 >=10x 1 in 185 >=20x 1 in 185 >=100x 1 in 23,294 max 1752.4
+96% end lid 21 end bear 870 (top 891x): RTP 96.013% SD 6.08 | nothing 9.03% under 52.9% equal 0.0% over 38.1% | >=2x 1 in 29 >=5x 1 in 185 >=10x 1 in 185 >=20x 1 in 185 >=100x 1 in 23,294 max 1788.4
+94% end lid 17 end bear 900 (top 917x): RTP 93.983% SD 6.18 | nothing 9.03% under 52.9% equal 0.0% over 38.1% | >=2x 1 in 29 >=5x 1 in 185 >=10x 1 in 185 >=20x 1 in 14,028 >=100x 1 in 23,294 max 1840.4
+92% end lid 13 end bear 940 (top 953x): RTP 91.996% SD 6.36 | nothing 9.03% under 52.9% equal 0.0% over 38.1% | >=2x 1 in 29 >=5x 1 in 185 >=10x 1 in 185 >=20x 1 in 21,830 >=100x 1 in 23,294 max 1912.4
+
+DETAIL 97%
+  0.0x: 9.03%
+  0.2x: 41.08%
+  0.4x: 11.79%
+  1.6x: 19.16%
+  1.8x: 15.44%
+  3.2x: 2.32%
+  median 0.2  3x+ 1 in 30.7, 10x+ 1 in 185.4
+  points: centre bear 56.00, mid lids 16.77, mid bears 8.17, end lids 12.41, end bears 3.65
+  SD 6.0 without top 1.84
+  100-bet sessions seeing: mid bear 93.7%, end lid 41.8%, end bear 0.43%
+  100 bets at 0.10: 5/50/95 [ 7.    8.94 12.94] ahead 32.2%
+  rounds below the bet: share 0.6190, longest run in 1000: median 13, 95% 18
+  rounds paying nothing: share 0.0903, longest run in 1000: median 2, 95% 4
+ centre lid cracks in volley 1..10 (%): [ 0.   0.   7.8 52.1 34.5  5.2  0.3  0.   0.   0. ]
+ centre bear out in volley 1..10 (% of rounds): [ 0.   0.   0.   0.   0.   0.   0.   0.6  7.5 26.9]
