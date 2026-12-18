@@ -2,13 +2,25 @@
 
 Built from [the round-flow brief](../flock-drop-round-flow.md). Open `index.html` in a browser; there is no build step. It borrows the hens, bears and background from `../prototype/`.
 
+It opens in the player view. The review tools are under Menu, or at `?view=review`.
+
 It plays one fixed example so the round can be judged before any math is written. There is no draw, and the prizes shown have no RTP.
 
-## What to look at
+## The betting row
+
+Chosen by the owner on 18 December 2026 from the proposal in the brief. Play money; every bet plays the same +17 example and returns 3.2x, so the balance says nothing about the game.
+
+- **Stake** opens a sheet of amounts and changes only the price on **Bet**. Both are locked while a round runs, through the rescue and the reload.
+- **Autoplay** opens a setup sheet with the number of rounds, the stake and the total. Nothing is paid before Start. Stop works at any time and lets the round finish.
+- For 350 ms after a round, and after a sheet closes, the row ignores taps, so a late tap cannot place a bet. Stop is the exception.
+- The meter and its count markers are left out of the player view until it is decided whether the game has free spins.
+- There is no big-win celebration here yet. When one is added, closing it needs the same 350 ms guard.
+
+## What to look at in the review view
 
 - **Recorded +23** follows the recording and stops where the recording stops, during the reload. Nothing is settled.
 - **Test +17** plays the same first 100 chicks with a reserve of 17, then the second wave and the settlement. Bay 2 goes from 14/25 at the rescue to 19/25 before the reload, and its sixth new chick opens it.
-- The arrows step through the checkpoints. **Slow** plays at a quarter of the speed. `?round=test17` opens the test directly.
+- The arrows step through the checkpoints. **Slow** plays at a quarter of the speed. `?round=test17` opens the test in the review view.
 
 ## The hit
 
@@ -23,6 +35,7 @@ The chick that fills a shelf goes through it, lands on the bear's head and bounc
 
 - `round.js`: the rules. It turns a round into an ordered list of events and draws nothing. A rescue stops the board clock, and chicks, markers and coins hang where they are.
 - `view.js`: draws that list and holds the review controls. It decides nothing.
+- `player.js`: the betting row, the balance and autoplay.
 
 ## Length of a round
 

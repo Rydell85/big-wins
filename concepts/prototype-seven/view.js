@@ -39,10 +39,13 @@ const striking = (b, t) => opens[b] != null && t >= opens[b] && t < opens[b] + c
 const inFront = (b, t) => t < opens[b] + contact(b) + FRONT;
 
 // ---------- state ----------
-let mode = 'recorded', pace = 'recorded', tl, state, wall = 0, running = false, paused = false, slow = false, points = [], opens = {}, lastNow = 0;
+const review = query.get('view') === 'review' || query.has('round');
+document.body.className = review ? 'review' : 'player';
+let rate = 1, stakeCents = 100, ended = null;                       // ended: called once when a played round is over
+let mode = review ? 'recorded' : 'test17', pace = 'recorded', tl, state, wall = 0, running = false, paused = false, slow = false, points = [], opens = {}, lastNow = 0;
 const START_BALANCE = 2000;
 function load() {
-  tl = R.buildTimeline(R.ROUNDS[mode], pace === 'recorded' ? null : R.PACES[pace]);
+  tl = R.buildTimeline(Object.assign({}, R.ROUNDS[mode], { stake: stakeCents }), pace === 'recorded' ? null : R.PACES[pace]);
   opens = {}; const at = k => tl.events.find(e => e.type === k), seen = [];
   for (const e of tl.events) { if (e.type === 'open') opens[e.bay] = R.boardTime(tl, e.t); }
   const add = (t, name) => seen.push({ t, name }), rescue = tl.pauses[0], reload = at('reload');
@@ -67,7 +70,7 @@ let slowFrames = 0;                                                // a phone th
 function tick(now) {
   const dt = Math.min(250, now - (lastNow || now)); lastNow = now;
   if (running && cv.width > W) { slowFrames = dt > 26 ? slowFrames + 1 : Math.max(0, slowFrames - 1); if (slowFrames > 12) { cv.width = W; cv.height = H; } }
-  if (running && !paused && wall < tl.end) { wall = Math.min(tl.end, wall + dt * (slow ? 0.25 : 1)); R.advance(tl, state, wall, sound); sync(); }
+  if (running && !paused && wall < tl.end) { wall = Math.min(tl.end, wall + dt * (slow ? 0.25 : rate)); R.advance(tl, state, wall, sound); sync(); if (wall >= tl.end && ended) ended(state.won); }
   draw(); requestAnimationFrame(tick);
 }
 
@@ -125,7 +128,7 @@ function drawStrike(b, t) {
 function drawBay(b, t) {
   const { targets, bears: value, cages, stake } = tl.round, x = bayX(b), left = x - BAYW / 2, y = shelfY(targets[b]), open = state.open[b], since = t - opens[b], hit = state.hit[b];
   if (!open) drawBear(b, t);
-  box(left + 3, FLOOR + 4, BAYW - 6, 24, 4, hit ? '#ffd65a' : 'rgba(255,243,214,.94)', 1.5); text(money(value[b] * stake / 10), x, FLOOR + 16.5, 13, INK, 0);
+  box(left + 3, FLOOR + 4, BAYW - 6, 24, 4, hit ? '#ffd65a' : 'rgba(255,243,214,.94)', 1.5); text(review ? money(value[b] * stake / 10) : value[b] / 10 + 'x', x, FLOOR + 16.5, 13, INK, 0);
   if (cages.includes(b)) {
     const freed = tl.pauses.some(p => p.bay === b && wall >= p.from), cy = y + 22;
     const gone = tl.pauses.some(p => p.bay === b && wall >= p.from + p.dur);   // the empty cage makes room for the hit
@@ -174,7 +177,7 @@ function drawCannon(t) {
   if (state.reserve > 0) { hen(3, PERCH[0], PERCH[1], 34, Math.sin(wall / 180) * 0.08); box(PERCH[0] + 18, PERCH[1] - 13, 46, 26, 8, 'rgba(42,22,8,.88)', 2); text('+' + state.reserve, PERCH[0] + 41, PERCH[1] + 1, 17, GOLD, 0); }
 }
 function drawTravel(t) {                                           // count markers go to the meter, coins to the round total
-  for (const m of tl.marks) if (t >= m.from && t < m.to) { const v = ease((t - m.from) / (m.to - m.from)), x = mix(bayX(m.bay) - 21, METER[0] + 14, v) - Math.sin(v * Math.PI) * 26, y = mix(FLOOR - 70, METER[1] + 7, v); ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 7); ctx.fillStyle = '#8fe3ff'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke(); }
+  if (review) for (const m of tl.marks) if (t >= m.from && t < m.to) { const v = ease((t - m.from) / (m.to - m.from)), x = mix(bayX(m.bay) - 21, METER[0] + 14, v) - Math.sin(v * Math.PI) * 26, y = mix(FLOOR - 70, METER[1] + 7, v); ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 7); ctx.fillStyle = '#8fe3ff'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke(); }
   for (const c of tl.coins) {
     if (t < c.from) continue; const age = t - c.from, x = bayX(c.bay);
     if (age < 900) { ctx.globalAlpha = clamp((900 - age) / 200); text('+' + money(c.cents), x + (c.bay < R.BAYS - 1 ? 33 : -33), FLOOR - 58, 17, GOLD); ctx.globalAlpha = 1; }
@@ -211,14 +214,15 @@ function draw() {
   ctx.fillStyle = '#8a5a2c'; ctx.strokeStyle = INK; ctx.lineWidth = 1.2; for (let b = 0; b <= R.BAYS; b++) { ctx.beginPath(); ctx.roundRect(X0 + b * BAYW - 2, TOP, 4, FLOOR - TOP + 2, 2); ctx.fill(); ctx.stroke(); }
   if (running) { for (const c of tl.chicks) if (t < c.to) drawChick(c, t); for (let b = 0; b < R.BAYS; b++) if (striking(b, t) && inFront(b, t)) drawStrike(b, t); drawNeeds(); }
   ctx.restore();
-  drawCannon(t); drawMeter(); if (running) { drawTravel(t); drawRescue(); }
+  drawCannon(t); if (review) drawMeter();                           // the meter waits for the decision on free spins if (running) { drawTravel(t); drawRescue(); }
 }
 
 // ---------- interface ----------
 const put = (id, str) => { const e = $(id); if (e.textContent !== str) e.textContent = str; };
 function sync() {
+  if (!running) state.cannon = 100;
+  if (!review) { put('won', money(state.shown)); if (window.flockPlayer) flockPlayer.sync(); return; }
   const s = state, ended = running && wall >= tl.end, settled = s.settlements ? s.won : 0;
-  if (!running) s.cannon = 100;
   put('bal', money(START_BALANCE - s.staked + settled)); put('won', money(s.shown)); put('stake', money(tl.round.stake));
   put('msg', !running ? 'One bet, 100 chicks. Fill a shelf and it breaks.' : !ended ? '' : tl.cut ? 'The recording ends here. Nothing is settled.' : `Round over. ${s.won > tl.round.stake ? 'Win' : 'Returned'} ${money(s.won)}`);
   $('bet').disabled = running && !ended; $('pause').disabled = !running || ended; put('pause', paused ? 'Play' : 'Pause');
@@ -236,6 +240,10 @@ function fit() { $('stage').style.transform = `translate(-50%,-50%) scale(${Math
 addEventListener('resize', fit); fit();
 if (R.ROUNDS[query.get('round')]) mode = query.get('round');
 load(); requestAnimationFrame(tick);
-window.sevenBay = { seek, start, points: () => points, state: () => state, wall: () => wall, end: () => tl.end, timeline: () => tl,
+const phase = () => {                                              // what the Bet button has to say
+  if (!running) return 'ready'; if (wall >= tl.end) return 'settled'; const r = tl.events.find(e => e.type === 'reload');
+  return r && wall >= r.t && state.cannon >= 0 && !tl.chicks.some(c => c.wave === 1 && R.boardTime(tl, wall) >= c.from) ? 'reloading' : 'playing';
+};
+window.sevenBay = { seek, start, review, phase, sfx, play(cents, done) { stakeCents = cents; load(); ended = done; start(); }, rate: n => { rate = n; }, points: () => points, state: () => state, wall: () => wall, end: () => tl.end, timeline: () => tl,
   // for tests: where the striking bird's feet and the bear's crown are at a wall time
   strike: (b, at) => { const s = R.boardTime(tl, at) - opens[b], p = strikePose(b, s); return { since: s, x: p.x, y: p.y, size: p.size, feet: p.y + p.size * FEET, crown: crown(b, s), rest: slot(b, tl.round.targets[b] - 1, FLOOR) }; } };

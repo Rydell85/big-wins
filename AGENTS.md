@@ -42,6 +42,7 @@ node concepts/tests/prototype.test.js   # math, payouts, quiet results, celebrat
 node concepts/tests/perf.test.js        # frame rate on an emulated phone with a slowed processor
 node concepts/tests/seven-bay.test.js           # seven-bay rules and checkpoints; needs no packages, exits 1 on a failure
 node concepts/tests/seven-bay.browser.test.js   # seven-bay page, with a screenshot per checkpoint; exits 1 on a failure
+node concepts/tests/seven-bay.player.test.js    # seven-bay betting row: prices, locks, guard, autoplay; exits 1 on a failure
 python3 concepts/flock-drop-math/v7/final7.py   # recompute the math (needs numpy)
 ```
 

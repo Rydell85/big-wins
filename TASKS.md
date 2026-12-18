@@ -19,9 +19,10 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Confirm that the middle and end lids pay as well as the bears. The end lid alone (23x) currently triggers the BIG WIN.
 - [ ] Confirm the target market (Kenya, men 18 to 30, is a placeholder).
 - [ ] Run the player test: do people understand lids, bears and the two amounts without reading rules?
-- [ ] Choose the betting controls: the Stake / Bet with price / Autoplay row proposed in `concepts/flock-drop-round-flow.md`, or the minus and plus buttons of the five-crate prototype.
+- [ ] Decide whether Flock Drop has free spins. The seven-bay player view hides the meter until then.
 
 ## Done
 
+- [x] Betting controls: the owner chose the Stake / Bet with price / Autoplay row (18 Dec 2026).
 - [x] Pace of the seven-bay round: the owner chose the recorded pace, 9.8 s for the +17 test (18 Dec 2026).
 - [x] Concept, math and prototype for five crates with bears, portrait, 150 hens.

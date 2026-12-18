@@ -25,22 +25,47 @@
   #bet small { display:block; font-size:11px; }
   #steps { position:absolute; left:8px; right:8px; top:689px; display:flex; gap:4px; align-items:center; }
   #steps button { width:40px; height:26px; } #point { flex:1; text-align:center; font-size:12px; font-weight:700; }
+  /* player view: one fixed row of three controls. The review controls show only with ?view=review */
+  body:not(.review) .review-only, body.review .player-only { display:none !important; }
+  .player .pill { height:38px; padding:2px 10px; border-radius:10px; font-size:14px; line-height:17px; }
+  .player .pill small { display:block; font-size:9px; line-height:12px; margin:0; color:var(--cream); }
+  .player #total { left:auto; right:72px; text-align:right; }
+  #menu { position:absolute; right:8px; top:6px; width:56px; height:38px; }
+  #row { position:absolute; left:8px; right:8px; top:624px; height:66px; display:flex; gap:10px; }
+  #row button { height:66px; font-size:13px; line-height:17px; padding:0 4px; }
+  #row small { display:block; font-size:15px; font-weight:900; font-variant-numeric:tabular-nums; }
+  #p-stake, #p-auto { width:100px; background:#4a3020; }
+  #p-auto.stop { background:#b5321c; }
+  #p-bet { flex:1; border:5px solid #9da1a9; border-radius:16px; background:var(--green); color:#06210e; box-shadow:0 0 0 2px var(--ink); }
+  #row #p-bet { font-size:15px; } #row #p-bet small { font-size:19px; line-height:21px; }
+  #p-bet:disabled { background:#4a3020; color:var(--cream); opacity:1; }
+  #sheet { position:absolute; inset:0; display:none; background:rgba(20,9,2,.6); }
+  #sheet.open { display:block; }
+  #card { position:absolute; left:0; right:0; bottom:0; background:#3a1e0c; border-top:3px solid #9da1a9; border-radius:16px 16px 0 0; padding:14px 12px 16px; }
+  #card h2 { margin:0 0 10px; font-size:17px; } #card p { margin:0 0 10px; font-size:14px; line-height:20px; }
+  #card .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; } #card .grid.four { grid-template-columns:repeat(4,1fr); }
+  #card button { height:54px; font-size:16px; width:100%; } #card button.go { background:var(--green); color:#06210e; margin-bottom:10px; }
+  #card a { color:var(--gold); display:block; padding:14px 0 4px; text-align:center; font-size:14px; }
 </style>
 </head>
-<body>
+<body class="player">
 <div id="stage">
   <canvas id="c" width="720" height="1440"></canvas>
   <div class="pill" id="balance"><small>BALANCE</small><span id="bal"></span></div>
-  <div class="pill" id="total"><small>ROUND</small><span id="won"></span></div>
-  <button id="sound" aria-label="Sound on or off" aria-pressed="false">&#9835;</button>
+  <div class="pill" id="total"><small id="total-name">ROUND</small><span id="won"></span></div>
+  <button id="sound" class="review-only" aria-label="Sound on or off" aria-pressed="false">&#9835;</button>
   <div id="msg" role="status"></div>
-  <div id="left"><button id="m-recorded">Recorded +23</button><button id="m-test17">Test +17</button></div>
-  <button id="bet">BET<small id="stake"></small></button>
-  <div id="right"><div><button id="pause">Pause</button><button id="slow" aria-pressed="false">Slow</button></div>
+  <div id="left" class="review-only"><button id="m-recorded">Recorded +23</button><button id="m-test17">Test +17</button></div>
+  <button id="bet" class="review-only">BET<small id="stake"></small></button>
+  <div id="right" class="review-only"><div><button id="pause">Pause</button><button id="slow" aria-pressed="false">Slow</button></div>
     <select id="pace" aria-label="Pace"><option value="recorded">Recorded pace</option><option value="reveal">Short reveal</option><option value="travel">Fast travel</option></select></div>
-  <div id="steps"><button id="prev" aria-label="Previous checkpoint">&#9664;</button><span id="point"></span><button id="next" aria-label="Next checkpoint">&#9654;</button></div>
+  <div id="steps" class="review-only"><button id="prev" aria-label="Previous checkpoint">&#9664;</button><span id="point"></span><button id="next" aria-label="Next checkpoint">&#9654;</button></div>
+  <button id="menu" class="player-only">Menu</button>
+  <div id="row" class="player-only"><button id="p-stake">Stake</button><button id="p-bet"></button><button id="p-auto"></button></div>
+  <div id="sheet" class="player-only"><div id="card" role="dialog" aria-modal="true"></div></div>
 </div>
 <script src="round.js"></script>
 <script src="view.js"></script>
+<script src="player.js"></script>
 </body>
 </html>
