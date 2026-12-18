@@ -12,6 +12,35 @@ Use the [recorded checkpoints and test case](tests/round-flow-reference.json) to
 4. **Watch a rescue change this round.** When a cage opens, hold the board including chicks in flight. Let the rescued character travel from the bay into the foreground. Show the extra count, then put the character beside the cannon with the reserve. Resume from exactly the same positions. Finish the current supply, reload the reserve and continue into the existing piles without another tap or debit.
 5. **See what changed.** The bear award appears locally first. Coins carry value to the running total. Separate small count markers travel to the progress meter. The reserve, the qualifying count and the money are different quantities. Keep a partial return quiet. Show a final result only when no chicks, impacts or rescues remain.
 
+## Mobile betting UI
+
+**Recommendation for review.** Keep one fixed control row under the cannon. The player should be able to see the price of the next tap and whether the current bet is still playing. The clip starts during a round, so this idle layout is a proposal. Amounts below are play-money examples.
+
+```text
+Balance $20.00       Last return $0.04    Menu
+        0 / 80 chicks · Next 4 free spins
+              seven bays and piles
+             cannon and reserve
+[ Stake ]       [ Bet $0.20 ]       [ Autoplay ]
+```
+
+- **Connect the controls to the scene.** Give the cannon a painted metal base that lines up with the centre button. Use a single solid accent for the active Bet button, neutral side buttons and steady, high-contrast digits. Skip the idle pulse. Leave the cannon and the board untappable.
+- **Preserve the playfield.** Keep the three buttons above the phone's bottom safe area. Aim for 48 CSS pixels of touch height with at least 8 pixels between targets. On short screens trim scenery before shrinking controls or hiding the outer bays. Put sound and rules in Menu. Keep simulation and balance-reset tools in a separate test view.
+- **Show each number where it belongs.** Put the count on each shelf and the multiplier next to its bear. Label the reserve `+23 chicks` beside the cannon. Keep the free-spin meter separate from money. The return amount at the top changes from `Last return` to `Round so far` on a new bet.
+
+| State | What the player sees and can do |
+| --- | --- |
+| Ready | Stake opens a sheet of amounts. Choosing one only updates the price on Bet. One tap on `Bet $0.20` commits that amount once. |
+| In flight | The same button becomes a disabled `Playing` with the original stake below. Lock stake changes. A second tap cannot queue a bet. |
+| Rescue and reload | Keep `Playing` through the rescue, then show `Reloading` with the same stake during refill. The extra chicks launch automatically. Never show a second price or ask for another tap. |
+| Free spins | Show remaining spins in the centre and keep the original stake visible. No new paid bet until the feature finishes. |
+| Settled | Show the total returned, including zero. For a $0.20 bet from $20.00, a $0.04 return leaves $19.84. Show this quietly. Reserve win treatment for returns above the stake. |
+| Insufficient balance | Disable Bet and autoplay start, explain the shortfall and leave Stake available. Never lower the stake automatically. |
+
+**Autoplay.** Tapping Autoplay opens setup. Show the paid round count, stake per round and total planned stake before an explicit Start. Keep Stop accessible during rescues and celebrations. Stop cancels future paid rounds and lets the current one finish. Dismissing an overlay or tapping during the 350 ms post-celebration guard must never start or queue paid play.
+
+**Phone checks.** Compare 368×656 and 390×844. Check a long currency amount, a stake change, rapid double taps, a rescue with autoplay stopped and a celebration dismissal. Probe Bet, Stake and Autoplay 100 ms after dismissal, then wait past 370 ms. With autoplay initially off, all three must leave the stake, paid-round count and balance unchanged. Only a fresh deliberate action can start another paid round.
+
 ## Measured sequence
 
 The 5.15-second sample starts mid-launch and ends during reload. These are sample times, measured from the first frame. Use event-relative timing in the prototype. The start of a bet, the full second wave and final settlement are outside the recording.
