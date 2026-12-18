@@ -4,11 +4,42 @@
 
 Use the [recorded checkpoints and test case](tests/round-flow-reference.json) to build one repeatable round first. Keep the existing five-crate prototype available for comparison. Its 150 hens, four-flip routing, fixed volleys, separate lid prize, bear health and fixed result timer belong to that version. This proposal needs its own draw and math review. Keep Flock Drop's own characters, branding, art and sounds.
 
+## Side entry, lid break and bear bounce
+
+**The shot to get right.** A square chicken shoots in from the side with its feet trailing. It tucks its wings, drops feet first and drives the pile through a wooden lid. The same chicken lands on the villain's head. His knees buckle, his little cap flips up and the chicken springs back into view with its wings spread. For a beat the player sees a startled bird above a flattened bear. That is the pose to use for a thumbnail.
+
+### Frame the scene
+
+Use a side view of a village market in late afternoon. Put the seven bays in one continuous timber stall. Thin posts and uneven planks separate them. Keep distant awnings and roofs soft and cool. Use the strongest light on the chicken's cream face, the top edges of the wood and the bear's muzzle. A dark patch of shade under each lid gives the face room to read. A few chips exposing pale wood should tell the player what just broke.
+
+For the first pass, run a bent feed pipe up the left edge from the cannon. Open its mouth horizontally above the bays. Give each bird a short, clearly sideways launch before gravity curves it down. Near birds turn down early. Far birds travel across the stall. Keep the camera still during the hit so the player can follow the whole path.
+
+Use a chunky chicken with a red comb, a strong beak and little feet that kick forward before contact. Give the villain bear a broad muzzle, heavy brows, a little cap and a short dark cape. Let him glance up as the pile grows. Save the change from smug to startled for the instant the wood gives way. Keep the face visible under the shelf and place the multiplier beside it.
+
+### Animate one opening
+
+Use bay 2 at **24/25** as the first animation test. These are proposed timings relative to contact, separate from the recorded timestamps below.
+
+| Time | Picture | What must read on a phone |
+| --- | --- | --- |
+| Before contact | Chick 25 enters from the side on the same kind of arc as its neighbours. Its feet come forward over the pile. | Follow the comb and beak. No advance glow, special trail or change of camera. |
+| 0–80 ms | Feet touch the pile. The count reaches 25/25. The flock compresses and the lid bows at the centre. | The pile has weight. At 24/25 the plank stays intact. |
+| 80–170 ms | The plank splits under the pile. The halves hinge down, throwing two or three splinters sideways. | See daylight through the gap. Keep this chicken in front as the flock drops behind it. |
+| 170–300 ms | The chicken accelerates through the split and plants both feet on the bear's head. | Carry the same bird through the opening. The bear only buckles on contact. |
+| 300–370 ms | The bear bends at the knees and squashes into his collar. The chicken crouches, then pushes off. | Hold one clear contact pose. A dry crack and a lower comic thump should sound like two separate events. |
+| 370–650 ms | Wings open. The bird rebounds about half a bear-height, pauses at the top of its arc, then settles into the flock. The bear slumps and his cap falls last. | Reveal the local award beside the bear on the rebound. Keep the bird's silhouette clear against the gap. |
+
+**Keep the chain readable.** Draw the striking bird in front of the falling pile, with a small clear area above the bear for the rebound. Let the other bays keep moving. Keep the broken halves hanging so later arrivals pass through the opening. The bounce finishes one bear hit. It cannot earn another prize, move the bird to another bay or increment the meter twice.
+
+**When a cage opens**, hold the descent just after the split. Keep the striking chicken in place while the rescued character flies out. Return to that exact pose and play the contact and rebound. Delay the award until the hit is visible. Use separate silhouettes for the flying rescue and the striking chicken.
+
+**Review at normal speed with sound off.** Show an ordinary landing, a lid break and a rescue break in succession. Can a viewer track the same chicken from the side to the head and back up, and point to which bear paid? If the hit disappears in the crowd, clear the overlap first. Skip a full-screen flash, camera shake or coin shower.
+
 ## What the player follows
 
 1. **Look across the board.** Keep all seven bays visible in portrait. A wooden shelf divides each bay into the growing flock above and the bear and any cage below. Put the live fraction on the shelf and the bear value beside its target. The shelf heights vary, so the player can read the piles by silhouette.
 2. **Follow several chances at once.** One tap starts a paid round. In the recorded section, small groups enter from the left, spread across the top and fall between the dividers. Several are airborne while others settle. Vary their spacing, rotation and arc. Keep individuals visible in the pile. A landing changes the local count. A launch changes the cannon count. Avoid synchronized rows and a pause between volleys.
-3. **See the floor give way.** The count can pass the target while the wood gives way. The crossing fires once. Drop the whole pile through that opening and let the impact on the bear explain the displayed award. Leave the gap visible. Later arrivals join the same pile below. There is one bear award per bay and no second hit threshold.
+3. **See the floor give way.** The count can pass the target while the wood gives way. The crossing fires once. Keep the chicken that broke the lid visible through its bounce on the bear. Leave the gap visible. Later arrivals join the same pile below. There is one bear award per bay and no second hit threshold.
 4. **Watch a rescue change this round.** When a cage opens, hold the board including chicks in flight. Let the rescued character travel from the bay into the foreground. Show the extra count, then put the character beside the cannon with the reserve. Resume from exactly the same positions. Finish the current supply, reload the reserve and continue into the existing piles without another tap or debit.
 5. **See what changed.** The bear award appears locally first. Coins carry value to the running total. Separate small count markers travel to the progress meter. The reserve, the qualifying count and the money are different quantities. Keep a partial return quiet. Show a final result only when no chicks, impacts or rescues remain.
 
@@ -17,14 +48,14 @@ Use the [recorded checkpoints and test case](tests/round-flow-reference.json) to
 **Recommendation for review.** Keep one fixed control row under the cannon. The player should be able to see the price of the next tap and whether the current bet is still playing. The clip starts during a round, so this idle layout is a proposal. Amounts below are play-money examples.
 
 ```text
-Balance $20.00       Last return $0.04    Menu
+Balance $19.84       Last return $0.04    Menu
         0 / 80 chicks · Next 4 free spins
               seven bays and piles
              cannon and reserve
 [ Stake ]       [ Bet $0.20 ]       [ Autoplay ]
 ```
 
-- **Connect the controls to the scene.** Give the cannon a painted metal base that lines up with the centre button. Use a single solid accent for the active Bet button, neutral side buttons and steady, high-contrast digits. Skip the idle pulse. Leave the cannon and the board untappable.
+- **Connect the controls to the scene.** Line up the cannon’s painted metal base with the centre button. Use a single solid accent for the active Bet button, neutral side buttons and steady, high-contrast digits. Skip the idle pulse. Leave the cannon and the board untappable.
 - **Preserve the playfield.** Keep the three buttons above the phone's bottom safe area. Aim for 48 CSS pixels of touch height with at least 8 pixels between targets. On short screens trim scenery before shrinking controls or hiding the outer bays. Put sound and rules in Menu. Keep simulation and balance-reset tools in a separate test view.
 - **Show each number where it belongs.** Put the count on each shelf and the multiplier next to its bear. Label the reserve `+23 chicks` beside the cannon. Keep the free-spin meter separate from money. The return amount at the top changes from `Last return` to `Round so far` on a new bet.
 
