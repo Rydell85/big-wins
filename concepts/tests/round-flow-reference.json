@@ -1,0 +1,76 @@
+{
+  "description": "Flock Drop animation checkpoints. Time is relative to the first recorded frame. Bay order is left to right. Values describe a single example, never a distribution.",
+  "recording": {
+    "durationMs": 5150,
+    "baseChicks": 100,
+    "targets": [15, 25, 25, 5, 25, 15, 15],
+    "bearAwardTenths": [100, 30, 10, 2, 10, 30, 100],
+    "visibleCageBays": [4, 6, 7],
+    "frames": [
+      {
+        "ms": 0,
+        "cannon": 40,
+        "landed": [7, 9, 5, 0, 0, 0, 0],
+        "meter": 0,
+        "displayCents": 0
+      },
+      {
+        "ms": 550,
+        "cannon": 14,
+        "landed": [9, 14, 12, 8, 0, 0, 0],
+        "meter": 0
+      },
+      {
+        "ms": 1333,
+        "cannon": 14,
+        "rescuedAtBay": 4,
+        "extraChicksShown": 23
+      },
+      {
+        "ms": 2700,
+        "cannon": 14,
+        "landed": [9, 14, 12, 8, 0, 0, 0],
+        "reserve": 23,
+        "displayCents": 0
+      },
+      {
+        "ms": 3133,
+        "localAwardCents": 20,
+        "displayCents": 0
+      },
+      {
+        "ms": 4413,
+        "cannon": 0,
+        "displayCents": 20
+      },
+      {
+        "ms": 4950,
+        "cannon": 0,
+        "landed": [9, 19, 18, 23, 14, 8, 9],
+        "reserve": 23,
+        "meter": 22,
+        "displayCents": 20
+      },
+      {
+        "ms": 5143,
+        "cannon": 22,
+        "meter": 23,
+        "displayCents": 20
+      }
+    ],
+    "interpretation": "The centre's 23 is inferred from its floating count, meter and the other six counts. A zero cannon count can coexist with airborne chicks. The visual meter trails the qualifying count.",
+    "endsDuringReload": true
+  },
+  "syntheticTest": {
+    "description": "Independent test variant after 100 have landed. Replace the reserve award with 17. Do not append these events to the recorded 23. Assume no egg touches or further rescues.",
+    "initialLanded": [9, 19, 18, 23, 14, 8, 9],
+    "reserve": 17,
+    "nextLandingsByBay": [2, 6, 2, 1, 3, 2, 1],
+    "expectedLanded": [11, 25, 20, 24, 17, 10, 10],
+    "expectedMeterAfterAnimation": 49,
+    "expectedBearAwardTenths": 32,
+    "expectedStakeDebits": 1,
+    "expectedSettlements": 1,
+    "expectedPaidBearBays": [2, 4]
+  }
+}
