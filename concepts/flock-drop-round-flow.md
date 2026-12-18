@@ -2,7 +2,45 @@
 
 **Prototype goal.** After a rescue, the player should be able to point at a pile and say, “That one was six short. Now it has another chance.” Keep that pile on screen while the cannon reloads. The next wave continues the same bet.
 
-Use the [recorded checkpoints and test case](tests/round-flow-reference.json) to build one repeatable round first. Keep the existing five-crate prototype available for comparison. Its 150 hens, four-flip routing, fixed volleys, separate lid prize, bear health and fixed result timer belong to that version. This proposal needs its own draw and math review. Keep Flock Drop's own characters, branding, art and sounds.
+Use the [recorded checkpoints and test case](tests/round-flow-reference.json) to compare identical rounds. Keep the existing five-crate prototype available for comparison. Its 150 hens, four-flip routing, fixed volleys, separate lid prize, bear health and fixed result timer belong to that version. This proposal needs its own draw and math review. Keep Flock Drop's own characters, branding, art and sounds.
+
+## Visual direction from the recording
+
+**First priority for the next art pass.** Watch bay 2 while bay 4 steals attention. More chicks arrive, the pile presses the wood down and the bear has less headroom. The wood holds its position during the rescue and stays low into the reload. That movement lets a player feel the weight before reading the fraction.
+
+![Three snapshots of bay 2. At 9, 14 and 19 chicks the replay shelf stays fixed while the recorded shelf descends approximately 0, 13 and 29 pixels.](art/seven-bay-shelf-travel.svg)
+
+### Give the flock weight
+
+Compare the **Recorded +23** example at the selected pace. Clip time starts during the first wave. Add 1.30 s to find the corresponding replay time. The three measurements below use the horizontal plank at bay 2, the second bay from the left. The tops of its posts stay fixed.
+
+| Clip | From tap | Count | Plank centre in a 756 px wide sample | Drop from first sample at 48 px bay width |
+| --- | --- | --- | ---: | ---: |
+| 0.00 s | 1.30 s | 9/25 | y ≈ 555 | 0 px |
+| 0.55 s | 1.85 s | 14/25 | y ≈ 578 | 13 px |
+| 4.95 s | 6.25 s | 19/25 | y ≈ 606 | 29 px |
+
+These are approximate visual measurements. One bay spans about 83 px in the sample. Scale the **change** in height by 48/83. Use relative travel because browser chrome and screen proportions differ. The exact motion between frames is unknown.
+
+- **Shelf.** In [the starting build](https://github.com/Rydell85/big-wins/blob/56703a8d04c3d81330f1580f12b75d29eac03d9f/concepts/prototype-seven/view.js#L11-L18), bay 2 stays at y = 470 until opening. For a first comparison, try y = 428, 441 and 457 at the three counts above. Ease down on actual landings, keep the posts fixed and carry the fraction, cage and settled birds with the wood. Preserve clearance above the bear. Freeze all those positions with the board clock. Keep each incoming chick aimed at its moving landing spot. A shelf one short should hold still between arrivals.
+- **Pile.** Three regular columns make a tall stack. Try four or five staggered bodies across a 48 px bay, with a broken top edge and small changes in tilt. Let the next bird fill a low spot. Keep each settled chick in place relative to its neighbours when another arrives. Use stable placements on replay. Keep the 24 px striking bird distinct during the hit. If it gets lost, open a gap in the flock before enlarging it further.
+- **Silhouette.** The recording has open sky between thin timber posts. Remove the continuous dark rectangle behind all seven bays for the comparison. Keep shadows under the planks and behind the bears. Put the fraction on a small worn plate fixed to the plank. Give the bears and cap a shared light direction. Replace the flat wing ellipses with a spread-wing pose that belongs to the chicken. Retain the little cap landing last.
+- **Foreground.** The reference has a substantial cannon below the stall and a sideways stream above it. Keep the approved side entry. Try a painted mechanism behind the existing bottom row with a feed pipe leading to the left mouth. The moving supply number belongs at the outlet. The rescued chick should occupy one perch and show one reserve amount. Keep the price, balance and Stop control unobstructed.
+
+### Check the reveal at phone size
+
+| Clip → replay | Where to look | What should be visible |
+| --- | --- | --- |
+| 0.00 → 1.30 s | Across the sky | Small groups are in transit together. The left shelves are already loaded while the right shelves remain empty. Keep the upper flight path open. |
+| 0.55 → 1.85 s | Bay 4 | The lid splits. Hold the board at 14 in the cannon. The cage is the origin of the reveal. |
+| 1.00 → 2.30 s | From cage to centre | The rescued bird leaves its cage and opens its wings against a dimmed scene. Its pose should change during the ascent. |
+| 2.00 → 3.30 s | Centre | One large rescued bird, one open cage and one legible +23. Let the wings frame the number. Keep the original Flock Drop lettering and character. |
+| 2.70 → 4.00 s | Perch | The reveal has cleared. The perched chick owns the +23 reserve. Keep the 14 still to launch and the 14/25 in bay 2 separate. |
+| 3.13 → 4.43 s | Bear in bay 4 | Show the award at contact. Keep the feet and bear visible through the rebound. The recording uses a bright burst. For Flock Drop favour the requested bounce and a few splinters. |
+| 3.75 → 5.05 s | From the hit to the total | Gold coins travel to the return. In review mode the qualifying count takes a different path. Keep the free-spin meter out of player mode pending a decision. |
+| 4.95 → 6.25 s | Entire stall | Six unfinished piles remain. Bay 2 reads 19/25 and the centre is open. Keep the six fractions legible. Remove the six extra “more” labels if they compete with the piles. |
+
+**Comparison to bring back.** Capture the same moments at 368×656 and 390×844, first with sound off at normal speed, then paused. Compare the current shelf with the moving one on the same recorded draw. Check the +17 example separately for the second break, bear contact and rebound at 7.87, 8.35 and 8.55 s. That continuation and the close-up bounce are Flock Drop choices outside the recorded evidence. Keep the original stake, round events, 9.8 s test pace and approved betting row unchanged.
 
 ## Side entry, lid break and bear bounce
 
@@ -33,7 +71,7 @@ Use bay 2 at **24/25** as the first animation test. These are proposed animation
 
 **When a cage opens**, hold the descent just after the split. Keep the striking chicken in place while the rescued character flies out. Return to that exact pose and play the contact and rebound. Delay the award until the hit is visible. Use separate silhouettes for the flying rescue and the striking chicken.
 
-**What to change in the [seven-bay replay](https://github.com/Rydell85/big-wins/blob/5046b6fcc63f681ab62677c00bdcdb1efedfc17f/concepts/prototype-seven/view.js#L107-L119).** In the +17 example, the opening bird in bay 2 is chick ID 115. Its centre has already stopped at y = 451.46 by 300 ms. The top of the bear sprite is y = 508. The award starts at 480 ms. A 17-pixel bird in that slot misses the bear entirely.
+**Preserve the current contact.** The +17 example uses chick ID 115 in bay 2. Its feet meet the crown at the existing award event. Check again after changing the height or density of the pile.
 
 - For each bay, follow the existing bird whose zero-based landing index is one below the target. Exclude it from normal pile drawing during the hit, then return it to its original place. Keep its identity, colour and count.
 - Aim the feet at an anchor on the bear's crown, centred in the bay. Draw that bird over the bear and below any rescue overlay. Use the existing bear award time as the contact instant. Rebound 20–24 stage pixels, then blend into the final pile. Do not generate an extra landing event.
@@ -51,7 +89,7 @@ Use bay 2 at **24/25** as the first animation test. These are proposed animation
 
 ## Mobile betting UI
 
-**Recommendation for review.** Keep one fixed control row under the cannon. The player should be able to see the price of the next tap and whether the current bet is still playing. The clip starts during a round, so this idle layout is a proposal. Amounts below are play-money examples.
+**Selected betting layout.** Keep one fixed control row under the cannon. The player should be able to see the price of the next tap and whether the current bet is still playing. The idle layout is a Flock Drop decision. The clip starts during a round. Amounts below are play-money examples.
 
 ```text
 Balance $19.84       Last return $0.04    Menu
@@ -76,7 +114,7 @@ Balance $19.84       Last return $0.04    Menu
 
 **Autoplay.** Tapping Autoplay opens setup. Show the paid round count, stake per round and total planned stake before an explicit Start. Keep Stop accessible during rescues and celebrations. Stop cancels future paid rounds and lets the current one finish. Dismissing an overlay or tapping during the 350 ms post-celebration guard must never start or queue paid play.
 
-Keep the recorded/test selector, pause, slow motion, pace and step controls in the review version. In the proposed player view, use that space for the fixed bottom row. Show a free-spin goal only if the feature is enabled.
+Keep the recorded/test selector, pause, slow motion, pace and step controls in the review version. In player view, use that space for the fixed bottom row. Show a free-spin goal only if the feature is enabled.
 
 **Phone checks.** Compare 368×656 and 390×844. Check a long currency amount, a stake change, rapid double taps, a rescue with autoplay stopped and a celebration dismissal. Probe Bet, Stake and Autoplay 100 ms after dismissal, then wait past 370 ms. With autoplay initially off, all three must leave the stake, paid-round count and balance unchanged. Only a fresh deliberate action can start another paid round.
 
