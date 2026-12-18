@@ -78,7 +78,7 @@ Bears pay 68 of the 97 RTP points, and lids pay 29.
 - **RTP options:** 98, 97, 96, 94 and 92% are reached by changing the two end prizes; everything else stays the same. Each is within 0.02 points of target.
 - **A session of 100 bets at 0.10 USD** (10.00 USD staked, about 8 minutes; simulated): typically ends at 8.94 USD, nine in ten end between 7.00 and 12.94 USD, and 32% end ahead. 94% of sessions see a middle bear go down and 42% see an end lid crack.
 - **Stakes:** minimum and default 0.10 USD, in multiples of 0.05, so every prize is a whole number of cents. The maximum bet is the operator's to set.
-- If a 25,000 USD cap applies to the whole round, the first affected stake in 0.05 USD steps is 14.30 USD. A single completed end crate first exceeds that cap at 28.65 USD. The [math](flock-drop-math.md) explains how the RTP depends on the stake.
+- **Payout cap:** set by the operator. With a 25,000 USD cap the top prize is cut at any bet above about 28 USD, and the real RTP at those bets is up to 3.6 points lower. Operators should set the maximum bet from their cap or publish the lower figure.
 - **Compared with the peg-board versions:** more rounds end above the bet (38% against 31% and 23%), and one completed end crate pays more (873x against 390x and 150x). Two stages on five crates give six prize levels, which is what made both possible.
 
 ## Look

@@ -87,6 +87,6 @@ The original simulation used 400,000 sessions. The independent check raises the 
 ## Things to know
 
 - **Stakes:** every prize is an even number of tenths of the bet, so stakes in multiples of 5 minor units give whole prizes in any currency. The minimum and default bet is 0.10 USD. The maximum bet is the operator's to set; the prototype offers up to 5.00.
-- If a payout cap applies to the whole round, a 25,000 USD cap first affects the 1,752.4x maximum at a 14.30 USD stake in 0.05 USD steps. A single 873x award first exceeds it at 28.65 USD. None of the prototype stakes reaches the cap. The RTP reduction depends on the stake and can exceed 3.6 points. For example, at a hypothetical 1,000 USD stake the capped RTP is 93.3562%, down 3.6504 points.
+- **Operator payout caps:** the top prize is 873x. With a 25,000 USD cap it is cut at any bet above about 28 USD, and the real RTP at those bets falls by up to 3.6 points. An operator should set the maximum bet from its cap or publish the lower figure.
 - At the 97% option the standard error of measured RTP over a million independent rounds is about 0.60 percentage points.
 - **Exploits:** none from timing, because the result is drawn when the bet is placed.

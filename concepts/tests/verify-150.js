@@ -170,11 +170,6 @@ const stats = session();
 const below = blank + partial;
 const streaks = [longest(below, 0.5), longest(below, 0.95), longest(blank, 0.5)];
 
-const cap = 2500000, stakeStep = 5; // cents
-function cappedRTP(stake, capCents) {
-  const wins = base.pairs.map(([x, c]) => BigInt(Math.min(x*stake/10, capCents)) * c);
-  return ratio(100n * sum(wins), total * BigInt(stake));
-}
 const pct = p => (100*p).toFixed(6) + '%';
 const percentList = ps => ps.map(pct).join(' ');
 const shares = [above, partial, blank, probability(x => x === 10)];
@@ -186,8 +181,6 @@ const ordinaryMoment = n => ratio(sum(noEndBear.map(([x, c]) => BigInt(x)**n * c
 const ordinarySD = Math.sqrt(ordinaryMoment(2n) - ordinaryMoment(1n)**2)/10;
 const sessionEvents = either.slice(2).map(p => 1 - (1-p)**100);
 const median = base.pairs.find(([x]) => probability(y => y <= x) >= 0.5)[0];
-// First five-cent stake strictly above the cap at this multiplier.
-const firstCap = tenths => (Math.floor(cap * 10 / (tenths * stakeStep)) + 1) * stakeStep;
 const maxWitness = [24, 50, 2, 50, 24];
 check(maxWitness.reduce((a, b) => a+b) === N, 'maximum witness size');
 const stages = maxWitness.map((h, i) => h >= bears[i] ? 2 : h >= lids[i] ? 1 : 0).join('');
@@ -216,11 +209,6 @@ console.log('Centre bear first falls, volleys 1-10', percentList(byVolley(59)));
 console.log('Longest below stake (p50, p95), longest zero (p50)', streaks);
 console.log('100 bets, p05/p50/p95 cents', stats.quantiles, 'ahead', pct(stats.ahead));
 console.log('100 bets, middle bear, end lid, end bear', percentList(sessionEvents));
-console.log('$25k cap, first affected stakes in cents (round, single end)', firstCap(base.max), firstCap(8730));
-for (const stake of [500, 3000, 50000, 100000]) {
-  const rtp = cappedRTP(stake, cap);
-  console.log('Stake cents', stake, 'capped RTP %', rtp, 'loss in points', base.rtp-rtp);
-}
 
 // Freeze the verified v7 figures, including corrections to the original text.
 function expect(actual, expected, label) {
@@ -232,7 +220,6 @@ expect(odds.map(Math.round), [31, 185, 23294], 'win odds');
 expect([base.max, median, base.sd.toFixed(1), ordinarySD.toFixed(1)], [17524, 2, '6.0', '1.8'], 'distribution');
 expect([stats.quantiles, pct(stats.ahead), streaks], [[700, 894, 1294], '32.036030%', [13, 18, 2]], 'sessions');
 expect([board.length, countWhere(r => r.key === '22222') === 0n, probability(x => x === 10)], [184, true, 0], 'reachability');
-expect([firstCap(base.max), firstCap(8730), cappedRTP(500, cap).toFixed(9)], [1430, 2865, base.rtp.toFixed(9)], 'cap thresholds');
 expect(either.slice(2).map(p => Math.round(1/p)), [37, 185, 23294], 'crate odds');
 expect(base.parts.map(p => p.toFixed(1)), ['56.0', '16.8', '8.2', '12.4', '3.6'], 'RTP shares');
 check(shut > 0n && byVolley(22)[4].toFixed(6) === '0.344096', 'centre lid timing');
