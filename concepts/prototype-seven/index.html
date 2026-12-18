@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flock Drop, seven-bay replay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+  :root { --ink:#2a1608; --cream:#fff3d6; --gold:#ffc83a; --green:#2fae4e; --green-d:#1c7a34; --wood:#6b3d1c; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; margin:0; background:#1b0f07; overflow:hidden; font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; color:var(--cream); }
+  #stage { position:absolute; left:50%; top:50%; width:360px; height:720px; transform-origin:center center; overflow:hidden; background:#7a4a25 url(../prototype/bg.jpg) center top/cover; border-radius:6px; user-select:none; touch-action:manipulation; }
+  canvas { position:absolute; inset:0; width:360px; height:720px; display:block; }
+  .pill { position:absolute; top:6px; height:28px; background:rgba(42,22,8,.86); border:2px solid var(--ink); border-radius:14px; padding:2px 10px; font-weight:700; font-size:13px; line-height:20px; font-variant-numeric:tabular-nums; }
+  .pill small { opacity:.75; margin-right:4px; }
+  #balance { left:8px; } #total { right:44px; color:var(--gold); }
+  button, select { font-family:inherit; color:var(--cream); cursor:pointer; background:var(--wood); border:2px solid var(--ink); border-radius:10px; font-weight:800; font-size:12px; height:32px; padding:0 8px; }
+  button:disabled { opacity:.45; cursor:default; }
+  button[aria-pressed=true] { background:var(--gold); color:var(--ink); }
+  #sound { position:absolute; right:8px; top:6px; width:30px; height:28px; padding:0; }
+  #msg { position:absolute; left:8px; right:8px; top:590px; text-align:center; font-weight:700; font-size:13px; line-height:18px; text-shadow:0 1px 0 var(--ink); }
+  #left, #right { position:absolute; top:616px; width:124px; display:flex; flex-direction:column; gap:4px; }
+  #left { left:8px; } #right { right:8px; }
+  #right div { display:flex; gap:4px; } #right div button { flex:1; } #right select { width:100%; }
+  #bet { position:absolute; left:50%; top:614px; margin-left:-36px; width:72px; height:72px; border-radius:50%; border:4px solid var(--ink); background:radial-gradient(circle at 35% 30%,#6fe08a,var(--green) 55%,var(--green-d)); font-size:18px; font-weight:900; padding:0; line-height:18px; }
+  #bet small { display:block; font-size:11px; }
+  #steps { position:absolute; left:8px; right:8px; top:689px; display:flex; gap:4px; align-items:center; }
+  #steps button { width:40px; height:26px; } #point { flex:1; text-align:center; font-size:12px; font-weight:700; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="720" height="1440"></canvas>
+  <div class="pill" id="balance"><small>BALANCE</small><span id="bal"></span></div>
+  <div class="pill" id="total"><small>ROUND</small><span id="won"></span></div>
+  <button id="sound" aria-label="Sound on or off" aria-pressed="false">&#9835;</button>
+  <div id="msg" role="status"></div>
+  <div id="left"><button id="m-recorded">Recorded +23</button><button id="m-test17">Test +17</button></div>
+  <button id="bet">BET<small id="stake"></small></button>
+  <div id="right"><div><button id="pause">Pause</button><button id="slow" aria-pressed="false">Slow</button></div>
+    <select id="pace" aria-label="Pace"><option value="recorded">Recorded pace</option><option value="reveal">Short reveal</option><option value="travel">Fast travel</option></select></div>
+  <div id="steps"><button id="prev" aria-label="Previous checkpoint">&#9664;</button><span id="point"></span><button id="next" aria-label="Next checkpoint">&#9654;</button></div>
+</div>
+<script src="round.js"></script>
+<script src="view.js"></script>
+</body>
+</html>

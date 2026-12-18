@@ -17,6 +17,7 @@ One bet fires 150 hens from a pipe. Each hen lands on one of five crates, chosen
 | `concepts/flock-drop-math/v7/` | The code behind the math document. `eng150.py` is the exact engine; `final7.py` produced `final7.out`. |
 | `concepts/flock-drop-math/older/` | Superseded boards and their math. History only; do not build on it. |
 | `concepts/prototype/` | Playable browser prototype: `index.html`, `game.js`, three images. No build step. |
+| `concepts/prototype-seven/` | Seven-bay replay of the recorded round, for review. No draw and no RTP. Its own `README.md`. |
 | `concepts/tests/` | Browser tests for the prototype. |
 | `concepts/art/` | Thumbnail and screenshots. |
 | `game-concept-team/` | A Claude Code skill and four agent roles for working a new idea into a concept. Claude-specific; Codex can read the role files as plain text. |
@@ -39,6 +40,8 @@ Open `concepts/prototype/index.html` in a browser, or serve the folder with any 
 npm i playwright && npx playwright install chromium
 node concepts/tests/prototype.test.js   # math, payouts, quiet results, celebrations, autoplay
 node concepts/tests/perf.test.js        # frame rate on an emulated phone with a slowed processor
+node concepts/tests/seven-bay.test.js           # seven-bay rules and checkpoints; needs no packages, exits 1 on a failure
+node concepts/tests/seven-bay.browser.test.js   # seven-bay page, with a screenshot per checkpoint; exits 1 on a failure
 python3 concepts/flock-drop-math/v7/final7.py   # recompute the math (needs numpy)
 ```
 
