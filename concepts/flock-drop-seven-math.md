@@ -1,6 +1,8 @@
-# Flock Drop, seven bays: proposed maths
+# Flock Drop, seven bays: maths
 
-18 December 2026. **A proposal. The owner has not approved it, and the game does not use it.** The prototype still plays fixed examples at placeholder prices.
+18 December 2026. **Approved by the owner on 18 December 2026: 3x, 7x and 12x, all at 96%.** This web prototype still plays fixed examples at placeholder prices. The approved figures are used in the build for Solidicon's own game engine, which has a real random draw and play money. That build is kept outside this public repository.
+
+**For anyone who writes a draw from this:** do not use .NET's seeded `System.Random`. Its patterns over a load of 100 chicks made an ordinary bet return 97.2% instead of 96.0%. The sfc32 generator gave 96.009% ± 0.009 over 400 million bets. Draw the board after the bet is paid, and do not show it before: the boards return different amounts.
 
 The figures are exact unless marked simulated. Settings: `flock-drop-math/seven/model.json`. Engine: `engine7.py`. Output: `final7.out`.
 

@@ -23,16 +23,17 @@ Claim a task by adding your name in brackets at the end of the line before you s
 
 - [ ] Exact maths for the seven-bay round and the three Buy Bonus choices, as a proposal. [Claude]
 - [ ] Faster drawing in the seven-bay replay for slow phones. Painting the pipe, panel and posts once and using smaller chick pictures gave no clear gain (about 28 against 26 frames per second at six times slowdown), so it was not kept. Measure on a real phone first.
+- [ ] Rebuild the seven-bay game in Solidicon's own engine with the approved maths and a real random draw, play money only. Asked for by the owner. The code stays outside this public repository. [Claude; first playable build made]
 
 ## Waiting on the owner
 
 - [ ] Confirm that the middle and end lids pay as well as the bears. The end lid alone (23x) currently triggers the BIG WIN.
 - [ ] Confirm the target market (Kenya, men 18 to 30, is a placeholder).
 - [ ] Run the player test: do people understand lids, bears and the two amounts without reading rules?
-- [ ] Approve the seven-bay prices and return to player proposed in `concepts/flock-drop-seven-math.md`: 3x, 7x and 12x at 96%. The game keeps its placeholders until then.
 
 ## Done
 
+- [x] Seven-bay prices and return to player: the owner approved 3x, 7x and 12x at 96% (18 Dec 2026), as in `concepts/flock-drop-seven-math.md`.
 - [x] Colours of the seven-bay prototype: the owner chose the blue and purple palette over the brown one (18 Dec 2026).
 - [x] Free spins: the owner allows them as a Buy Bonus option (18 Dec 2026). An ordinary bet has none, and shows no meter.
 - [x] Betting controls: the owner chose the Stake / Bet with price / Autoplay row (18 Dec 2026).
