@@ -5,7 +5,7 @@ const PAGE = 'file://' + path.resolve(__dirname, '../prototype/index.html');
 const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 const { chromium, devices } = require('playwright');
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ channel: process.env.CHANNEL, args: ['--mute-audio'] });
   for (const rate of [1, 4, 6]) {
     const ctx = await b.newContext({ ...devices['Pixel 5'] }); const p = await ctx.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(e.message));

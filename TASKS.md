@@ -11,22 +11,25 @@ Claim a task by adding your name in brackets at the end of the line before you s
 - [ ] Try the prototype on a real low-end Android phone held upright and note what is hard to read.
 - [ ] Redraw the thumbnail background as the village market; the houses currently look European.
 - [ ] Tidy the end bear prize across the five RTP options, so it forms a sensible series. Needs finer prize steps; keep payouts in whole cents.
-- [ ] Document the seven-bay round, rescue timing, same-board reinforcements and proposed mobile betting controls for the gameplay prototype. [Codex]
+- [ ] Document the seven-bay round, rescue timing, same-board reinforcements and proposed mobile betting controls for the gameplay prototype. [Claude, taken over from Codex; written in `concepts/flock-drop-round-flow.md`]
 - [ ] Build the deterministic seven-bay replay from `concepts/flock-drop-round-flow.md`: the recorded round and the +17 test. [Claude]
 - [ ] New pictures for the seven-bay replay, approved by the owner: a painted cannon with its machine and feed pipe, and a spread-wing chick in every colour. [Claude]
 - [ ] Sound for the seven-bay replay: effects, music and the mix, in `sound.js`. [Claude]
 - [ ] Square bear for the seven-bay replay, drawn like the chickens, asked for by the owner. [Claude]
-- [ ] Compare the seven-bay replay with the recording, verify the rescue and award cues, and document the visual targets. [Codex]
-- [ ] Prototype and document a Buy Bonus selector with two boosts and a direct bonus in the seven-bay replay. [Codex]
+- [ ] Compare the seven-bay replay with the recording, verify the rescue and award cues, and document the visual targets. [Claude, taken over from Codex; targets written, cues covered by the browser test]
+- [ ] Prototype and document a Buy Bonus selector with two boosts and a direct bonus in the seven-bay replay. [Claude, taken over from Codex; built, waiting for the owner's prices]
 
-- [ ] Replace the seven-bay prototype’s brown palette with bright casino colors. [Codex]
+- [ ] Replace the seven-bay prototype’s brown palette with bright casino colors. [Claude, taken over from Codex; merged in bd21192]
+
+- [ ] Exact maths for the seven-bay round and the three Buy Bonus choices, as a proposal. [Claude]
+- [ ] Faster drawing in the seven-bay replay for slow phones. Painting the pipe, panel and posts once and using smaller chick pictures gave no clear gain (about 28 against 26 frames per second at six times slowdown), so it was not kept. Measure on a real phone first.
 
 ## Waiting on the owner
 
 - [ ] Confirm that the middle and end lids pay as well as the bears. The end lid alone (23x) currently triggers the BIG WIN.
 - [ ] Confirm the target market (Kenya, men 18 to 30, is a placeholder).
 - [ ] Run the player test: do people understand lids, bears and the two amounts without reading rules?
-- [ ] Set the real Buy Bonus prices and odds. 3x and 100x are placeholders with no math behind them.
+- [ ] Approve the seven-bay prices and return to player proposed in `concepts/flock-drop-seven-math.md`: 3x, 7x and 12x at 96%. The game keeps its placeholders until then.
 
 ## Done
 

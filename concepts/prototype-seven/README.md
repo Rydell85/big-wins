@@ -92,4 +92,6 @@ The sounds and the music were generated with Higgsfield (18 December 2026, about
 
 Three choices, with placeholder prices: Chick Boost (120 chicks, 3x the stake), Head Start (meter from 45, 4 free spins at 80, 3x) and Flock Attack (4 free spins at once, 100x). Activate only chooses; the price is paid by a separate tap on Bet. Autoplay cannot be started while a choice is active. Every round is a fixed example from `bonus.js`, with no draw and no RTP.
 
+Prices with maths behind them are proposed in [the seven-bay maths](../flock-drop-seven-math.md) and wait for the owner.
+
 Free spins exist only inside these choices. The win jingle compares the whole purchase with its price.
