@@ -37,12 +37,13 @@ function spread(n) {
 }
 
 /* round: { stake (cents), targets[7], bears[7] (tenths of the stake), eggs[7]? (tenths),
-            rescues: { bay: { extra: n } | { metal: true } }, waves: [{ bays: [0..6, in landing order], launch?, land? }], cutAt? (wall ms) } */
+            rescues: { bay: { extra: n } | { metal: true } }, waves: [{ bays: [0..6, in landing order], launch?, land? }], cutAt? (wall ms),
+            debit? (total cost in cents, including any boost), meterStart?, freeSpin? (bounded demo sequence) } */
 function buildTimeline(round, pace) {
   const T = Object.assign({}, TIMING, pace), { stake, targets, bears } = round, eggs = round.eggs || [];
   const queue = [], events = [], pauses = [], chicks = [], marks = [], coins = [];
   let seq = 0, offset = 0, wave = -1, cannon = 0, reserve = 0, left = 0, impacts = 0, rescuesDue = 0, travelling = 0;
-  let lastLand = 0, lastImpact = 0, next = false, metalGone = false, qualified = 0;
+  let lastLand = 0, lastImpact = 0, next = false, metalGone = false, qualified = round.meterStart || 0;
   const landed = Array(BAYS).fill(0), open = Array(BAYS).fill(false), hit = Array(BAYS).fill(false), eggPaid = Array(BAYS).fill(false);
   const at = (t, run) => queue.push({ t, seq: seq++, run });
   const emit = (t, type, data) => events.push(Object.assign({ t: t + offset, type }, data));
@@ -94,13 +95,14 @@ function buildTimeline(round, pace) {
   }
 
   cannon = round.waves[0].bays.length;
-  emit(0, 'bet', { cents: stake, cannon }); startWave(0, cannon);
+  const cost = round.debit ?? stake;
+  emit(0, cost ? 'bet' : 'free', { cents: cost, cannon, meterStart: qualified }); startWave(0, cannon);
   while (queue.length) {
     let k = 0; for (let i = 1; i < queue.length; i++) if (queue[i].t < queue[k].t || (queue[i].t === queue[k].t && queue[i].seq < queue[k].seq)) k = i;
     const e = queue.splice(k, 1)[0]; e.run(e.t);
     if (next || left || impacts || rescuesDue) continue;
     if (reserve) { next = true; at(Math.max(e.t, lastLand + T.reloadAfterLand, lastImpact + T.reloadAfterImpact), reload); }
-    else if (!travelling) { next = true; at(e.t + T.settleAfter, u => emit(u, 'settle', { freeSpins: freeSpins(qualified) })); }
+    else if (!travelling) { next = true; at(e.t + T.settleAfter, u => emit(u, 'settle', { freeSpins: round.freeSpin ? 0 : freeSpins(qualified) })); }
   }
   // the recording stops during the reload; at another pace it stops the same 200 ms into it
   const cut = round.cutAt != null, cutAt = !cut ? 0 : pace && Object.keys(pace).length ? events.find(e => e.type === 'reload').t + 200 : round.cutAt, list = cut ? events.filter(e => e.t <= cutAt) : events;
@@ -118,7 +120,7 @@ const newState = () => ({ ix: 0, cannon: 0, reserve: 0, meter: 0, landed: Array(
   debits: 0, settlements: 0, staked: 0, won: 0, shown: 0, paid: [], metalGone: false, reloaded: false, freeSpins: 0, done: false });
 function apply(s, e) {
   switch (e.type) {
-    case 'bet': s.debits++; s.staked += e.cents; s.cannon = e.cannon; break;
+    case 'bet': case 'free': if (e.type === 'bet') s.debits++; s.staked += e.cents; s.cannon = e.cannon; s.meter = e.meterStart; break;
     case 'launch': s.cannon--; break;
     case 'land': s.landed[e.bay]++; break;
     case 'open': s.open[e.bay] = true; break;
