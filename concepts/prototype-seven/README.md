@@ -25,7 +25,7 @@ Measured on the +17 test, from the tap:
 | Short reveal: the board is held 1.1 s, not 2.25 s | 1.9 s | 5.1 s | 8.7 s |
 | Fast travel: flights, markers and coins about 30% quicker | 1.3 s | 5.0 s | 7.9 s |
 
-None is within the earlier limit of 7 seconds. The results are the same at every pace; the menu on the page switches between them.
+**Decided by the owner, 18 December 2026: the recorded pace, 9.8 s.** It replaces the earlier limit of 7 seconds for the seven-bay round. The results are the same at every pace; the menu on the page switches between them.
 
 ## Filled in, not recorded
 
